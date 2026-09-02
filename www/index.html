@@ -6545,7 +6545,7 @@
     const SOUND_PROFILES = [
         { id: 'classic-click', name: 'Classic Click', desc: 'Soft tactile click',
           free: true, gain: 0.92, iconPath: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
-          mode: 'single', variations: ['sound-click.mp3'], pitchJitter: 0.008, hapticOffsetMs: -30 },
+          mode: 'single', variations: ['sound-click.mp3'], pitchJitter: 0.008, hapticOffsetMs: 0 },
         { id: 'classic-click-original', name: 'Click', desc: 'Original tactile click',
           free: true, gain: 0.92, iconPath: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
           mode: 'single', variations: ['mpxzowa6-button-click.mp3'], pitchJitter: 0.008 },
@@ -9045,6 +9045,12 @@
             const available = state?.available === true;
             const price = state && state.price;
 
+            if (state?.premium === true) {
+                button.disabled = true;
+                button.textContent = `${I18n.t('nav.premium')} • ${I18n.t('sounds.active')}`;
+                return;
+            }
+
             button.disabled = !ready || !available;
             if (!ready) {
                 button.textContent = I18n.t('paywall.connecting');
@@ -10366,15 +10372,21 @@
                 return;
             }
 
-            const profileId = poster.soundProfileId || skin.recommendedSoundProfileId || '';
+            const isCurrentSkinPlaying = document.body.classList.contains('noise-playing')
+                && AudioEngine.getActiveLoopSkinId() === skin.id;
+            const activeProfileId = isCurrentSkinPlaying ? AudioEngine.activeLoopProfileId : '';
+            const requestedProfileId = activeProfileId || poster.soundProfileId || '';
+            const profileId = requestedProfileId || skin.recommendedSoundProfileId || '';
             if (profileId) {
                 NoiseBackdropScene?.preloadArtworkForKey?.(profileId, 'high');
             }
             this.selectedPosterId = poster.id;
             document.body.classList.add('skin-transitioning');
             SkinManager.select(skin.id, {
-                soundProfileId: poster.soundProfileId || '',
-                soundMode: poster.soundProfileId ? 'custom' : undefined,
+                soundProfileId: requestedProfileId,
+                soundMode: activeProfileId
+                    ? (activeProfileId === skin.recommendedSoundProfileId ? 'matched' : 'custom')
+                    : (poster.soundProfileId ? 'custom' : undefined),
                 deferSecondaryUI: true,
                 deferBackdrop: true,
                 deferHomeSync: true
@@ -10851,18 +10863,10 @@
 
         document.getElementById('sheet-premium').addEventListener('click', () => {
             BottomSheet.close();
-            if (EntitlementManager.hasPaidPremium()) {
-                Settings.open();
-            } else {
-                Paywall.open();
-            }
+            Paywall.open();
         });
         document.getElementById('click-premium-button')?.addEventListener('click', () => {
-            if (EntitlementManager.hasPaidPremium()) {
-                Settings.open();
-            } else {
-                Paywall.open();
-            }
+            Paywall.open();
         });
     }
 
