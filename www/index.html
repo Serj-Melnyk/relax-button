@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Digital Fidget: Mental ASMR — a tactile wellness button with satisfying clicks, gentle haptics, and calming themes.">
+    <meta name="description" content="ASMR Fidget: Pink Noise — a tactile wellness button with satisfying clicks, gentle haptics, and calming themes.">
     <meta name="theme-color" content="#F7F2FF">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Digital Fidget: Mental ASMR — Wellness Button</title>
+    <title>ASMR Fidget: Pink Noise — Wellness Button</title>
 
     <script>
     (function () {
@@ -298,6 +298,17 @@
         --sheet-bg: rgba(22,14,10,0.97);
     }
 
+    /* ── Wood (Premium): the day Home scene, wooden button in a stone ring ── */
+    body[data-theme="wood"] {
+        --bg: #EFE6D8; --btn: #EFE6D8;
+        --shadow-l: #FFFBF4; --shadow-d: #CDBFA9;
+        --on-surface: #3A2A1E; --on-surface-var: rgba(58,42,30,0.62);
+        --accent: #A8743F; --on-accent: #FFF8EF;
+        --accent-container: rgba(168,116,63,0.14);
+        --glow-accent: rgba(168,116,63,0.16);
+        --glow-accent-soft: rgba(168,116,63,0.07);
+    }
+
     /* ════════════════════════════════════════════════════════════
        2. RESET & BASE
        ════════════════════════════════════════════════════════════ */
@@ -346,6 +357,11 @@
     html.onboarding-complete:has(body[data-theme="chocolate"]),
     html.onboarding-complete body[data-theme="chocolate"] {
         background-color: #120B07;
+    }
+
+    html.onboarding-complete:has(body[data-theme="wood"]),
+    html.onboarding-complete body[data-theme="wood"] {
+        background-color: #EFE6D8;
     }
 
     html.onboarding-complete:has(body.noise-player-mode),
@@ -1299,6 +1315,94 @@
     body[data-theme="chocolate"][data-skin="classic-button"] #swipe-indicator {
         color: rgba(241, 228, 214, 0.7);
         text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Wood: the same wooden button from the day Home photo (same crop box).
+       Pressed state uses the day Home values: a light warm gap, soft shadow
+       (dark brown reads as dirt on the light photo). The whole
+       photo (disc in its stone ring) is the button; on press only the disc,
+       a clipped copy in .button-scene-layer, sinks into the ring, like Home.
+       Disc in the crop: centre 50% / 49.8%, radius 36.25%. */
+    body[data-theme="wood"][data-skin="classic-button"] #app {
+        background:
+            radial-gradient(circle at 18% 8%, rgba(255, 252, 246, 0.55) 0%, transparent 42%),
+            radial-gradient(circle at 50% 60%, rgba(214, 170, 118, 0.10) 0%, transparent 50%),
+            linear-gradient(180deg, rgba(250, 245, 237, 0.20) 0%, rgba(228, 214, 194, 0.22) 100%),
+            /* light wood grain, generated (no third-party image) */
+            #EFE6D8 url("assets/themes/wood-bg.webp") center / cover no-repeat;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button,
+    body[data-theme="wood"][data-skin="classic-button"] #main-button.is-pressed {
+        background: #EFE6D8 url("assets/themes/wood-button.webp") center / cover no-repeat;
+        transform: none;
+        box-shadow:
+            14px 16px 34px rgba(120, 92, 60, 0.26),
+            -10px -10px 26px rgba(255, 252, 246, 0.85);
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button::before {
+        content: '';
+        position: absolute;
+        left: 13.4%;
+        top: 13.2%;
+        width: 73.2%;
+        height: 73.2%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(150, 118, 84, 0.42) 0 90%, rgba(150, 118, 84, 0.2) 100%);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button .button-scene-layer {
+        inset: 0;
+        background: url("assets/themes/wood-button.webp") center / cover no-repeat;
+        clip-path: circle(36.6% at 50% 49.8%);
+        transform-origin: 50% 49.8%;
+        transform: none;
+        filter: none;
+        mix-blend-mode: normal;
+        opacity: 0;
+        z-index: 1;
+        transition:
+            transform 170ms cubic-bezier(0.34, 1.56, 0.64, 1),
+            filter 170ms ease,
+            opacity 0ms linear 170ms;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button::after,
+    body[data-theme="wood"][data-skin="classic-button"] #main-button.is-pressed::after {
+        inset: 15.2%;
+        background: none;
+        opacity: 0;
+        z-index: 2;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button.is-pressed::before {
+        opacity: 1;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button.is-pressed .button-scene-layer {
+        opacity: 1;
+        transform: translateY(0.3%) scale(0.96);
+        filter: brightness(0.96);
+        transition:
+            transform 70ms cubic-bezier(0.2, 0, 0.4, 1),
+            filter 70ms ease,
+            opacity 0ms;
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #main-button.is-pressed::after {
+        opacity: 1;
+        box-shadow:
+            inset 0 0.4rem 0.7rem rgba(120, 86, 52, 0.2),
+            inset 0 -0.1rem 0.25rem rgba(255, 244, 226, 0.3);
+    }
+
+    body[data-theme="wood"][data-skin="classic-button"] #swipe-indicator {
+        color: rgba(58, 42, 30, 0.62);
+        text-shadow: none;
     }
 
     body[data-skin="moon"] #app {
@@ -2486,7 +2590,9 @@
         font-weight: 720;
         line-height: 1;
         scroll-snap-align: center;
-        transition: color 160ms ease, transform 160ms ease, opacity 160ms ease;
+        /* Opacity/scale follow the scroll position every frame (paintWheel). */
+        transition: color 120ms ease;
+        will-change: transform, opacity;
     }
 
     .sleep-timer-wheel-item.is-selected {
@@ -7835,7 +7941,7 @@
     }
 
     </style>
-    <link rel="stylesheet" href="assets/home-pause.css?v=13">
+    <link rel="stylesheet" href="assets/home-pause.css?v=15">
     <link rel="icon" href="data:,">
     <!-- Capacitor native bridge is provided by the native WebView, not the local preview server. -->
     <script>
@@ -7971,6 +8077,16 @@
             </header>
 
             <button class="home-feature" type="button" data-i18n-aria="home.clickTitle" aria-label="Клік"><span class="home-feature-disc" aria-hidden="true"></span></button>
+            <svg class="home-click-hint" viewBox="0 0 1024 1152" aria-hidden="true" focusable="false">
+                <defs>
+                    <clipPath id="home-click-hint-reveal"><rect class="home-click-hint-wipe" x="20" y="740" width="300" height="190"/></clipPath>
+                </defs>
+                <text class="home-click-hint-word" x="34" y="884" clip-path="url(#home-click-hint-reveal)">Click</text>
+                <g class="home-click-hint-arrow">
+                    <path class="home-click-hint-shaft" pathLength="1" d="M298 866 C 322 874, 344 862, 356 842"/>
+                    <path class="home-click-hint-head" pathLength="1" d="M330 844 L 357 840 L 360 866"/>
+                </g>
+            </svg>
             <p class="home-touch-caption" data-i18n="home.touchCaption">Натисни. Послухай. Видихни.</p>
           </div>
 
@@ -8258,7 +8374,7 @@
         </section>
 
         <div class="account-version">
-            <span class="setting-label" data-i18n="settings.version" style="color: var(--on-surface-var); font-size: 12px;">Digital Fidget: Mental ASMR v1.0.28</span>
+            <span class="setting-label" data-i18n="settings.version" style="color: var(--on-surface-var); font-size: 12px;">ASMR Fidget: Pink Noise v1.0.28</span>
             <button id="account-update-link" class="account-update-link" type="button" data-i18n="update.accountAction" onclick="UpdatePrompt.openStore()" hidden>Update available</button>
         </div>
     </div>
@@ -8327,7 +8443,7 @@
 
     <div id="rating-modal" onclick="RatePrompt.handleBackdrop(event)">
         <div class="rating-card" onclick="event.stopPropagation()">
-            <h2 class="rating-title" data-i18n="rating.title">Enjoying Digital Fidget?</h2>
+            <h2 class="rating-title" data-i18n="rating.title">Enjoying ASMR Fidget?</h2>
             <p class="rating-copy" data-i18n="rating.copy">A quick rating helps more people discover a calmer moment.</p>
             <div class="rating-stars" data-i18n-aria="rating.choose" aria-label="Choose a rating">
                 <button class="rating-star" type="button" data-rating="1" onclick="RatePrompt.select(1)" aria-label="1 star"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
@@ -8428,8 +8544,8 @@
     const I18N = {
         en: {
             languageName: 'English',
-            appTitle: 'Digital Fidget: Mental ASMR',
-            metaTitle: 'Digital Fidget: Mental ASMR - Wellness Button',
+            appTitle: 'ASMR Fidget: Pink Noise',
+            metaTitle: 'ASMR Fidget: Pink Noise - Wellness Button',
             nav: {
                 settings: 'Settings', premium: 'Premium', themes: 'Themes', sounds: 'Sounds', skins: 'Skins',
                 swipeUp: 'Swipe up', close: 'Close', home: 'Home', recent: 'Recent', library: 'Library', guide: 'Guide', account: 'Account'
@@ -8532,10 +8648,10 @@
                 title: 'Settings', sound: 'Sound', vibration: 'Vibration', centered: 'Centered Button',
                 language: 'Language', share: 'Share App', rate: 'Rate App',
                 privacy: 'Privacy Policy', terms: 'Terms of Use', support: 'Support',
-                restore: 'Restore Purchase', version: 'Digital Fidget: Mental ASMR v1.0.28'
+                restore: 'Restore Purchase', version: 'ASMR Fidget: Pink Noise v1.0.28'
             },
             rating: {
-                title: 'Enjoying Digital Fidget?',
+                title: 'Enjoying ASMR Fidget?',
                 copy: 'A quick rating helps more people discover a calmer moment.',
                 choose: 'Choose a rating', rate: 'Rate in Store', later: 'Not now',
                 star: count => count === 1 ? '1 star' : `${count} stars`
@@ -8549,14 +8665,14 @@
                 active: 'Active', select: 'Select', stop: 'Stop', preview: name => `Preview ${name}`,
                 addFavorite: name => `Add ${name} to favorites`, removeFavorite: name => `Remove ${name} from favorites`,
                 copied: 'App link copied.', sharePrompt: 'Share this app link:',
-                shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Try this tactile reset for calmer moments.'
+                shareTitle: 'ASMR Fidget: Pink Noise', shareText: 'Try this tactile reset for calmer moments.'
             },
             fallback: {
                 singleSound: 'Tactile click sound',
                 continuousSound: 'Looping relaxation sound'
             },
             themes: {
-                classic: 'Classic', night: 'Night', arctic: 'Arctic', sage: 'Sage', cosmos: 'Cosmos', blush: 'Blush', obsidian: 'Obsidian', chocolate: 'Chocolate'
+                classic: 'Classic', night: 'Night', arctic: 'Arctic', sage: 'Sage', cosmos: 'Cosmos', blush: 'Blush', obsidian: 'Obsidian', chocolate: 'Chocolate', wood: 'Wood'
             },
             sounds: {
                 'classic-click': ['Classic Click', 'Soft tactile click'],
@@ -8679,10 +8795,10 @@
             title: 'Налаштування', sound: 'Звук', vibration: 'Вібрація', centered: 'Кнопка по центру',
             language: 'Мова', share: 'Поділитися', rate: 'Оцінити застосунок',
             privacy: 'Політика приватності', terms: 'Умови використання', support: 'Підтримка',
-            restore: 'Відновити покупку', version: 'Digital Fidget: Mental ASMR v1.0.28'
+            restore: 'Відновити покупку', version: 'ASMR Fidget: рожевий шум v1.0.28'
         },
         rating: {
-            title: 'Подобається Digital Fidget?', copy: 'Коротка оцінка допоможе іншим знайти спокійнішу мить.',
+            title: 'Подобається ASMR Fidget?', copy: 'Коротка оцінка допоможе іншим знайти спокійнішу мить.',
             choose: 'Оберіть оцінку', rate: 'Оцінити в магазині', later: 'Не зараз',
             star: count => `${count} ${count === 1 ? 'зірка' : 'зірок'}`
         },
@@ -8695,10 +8811,10 @@
             active: 'Активно', select: 'Обрати', stop: 'Стоп', preview: name => `Прослухати ${name}`,
             addFavorite: name => `Додати ${name} в обране`, removeFavorite: name => `Прибрати ${name} з обраного`,
             copied: 'Посилання скопійовано.', sharePrompt: 'Посилання на застосунок:',
-            shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Спробуй цей тактильний reset для спокійнішої миті.'
+            shareTitle: 'ASMR Fidget: рожевий шум', shareText: 'Спробуй цей тактильний reset для спокійнішої миті.'
         },
         fallback: { singleSound: 'Тактильний звук кліку', continuousSound: 'Зациклений звук для відпочинку' },
-        themes: { classic: 'Класична', night: 'Нічна', arctic: 'Арктична', sage: 'Шавлія', cosmos: 'Космос', blush: 'Рум’янець', obsidian: 'Обсидіан', chocolate: 'Шоколад' },
+        themes: { classic: 'Класична', night: 'Нічна', arctic: 'Арктична', sage: 'Шавлія', cosmos: 'Космос', blush: 'Рум’янець', obsidian: 'Обсидіан', chocolate: 'Шоколад', wood: 'Дерево' },
         skins: {
             ...I18N.en.skins,
             'classic-button': ['Click', 'М’який тактильний клік'], moon: ['Місяць', 'Космічна місячна кнопка'],
@@ -8745,7 +8861,7 @@
         knowledge: { ...I18N.en.knowledge, title: 'サウンドガイド', subtitle: 'ノイズカラーの短い説明です。', whiteTitle: 'ホワイトノイズ', whiteCopy: '<strong>特徴:</strong> 全帯域に均一に広がる技術的なノイズです。明るく密度が高く、細かな外音を一気に覆いやすいのが特徴です。<br><br><strong>印象:</strong> テレビの砂嵐、周波数の合っていないラジオ、鋭い音の砂のように感じられます。<br><br><strong>向いている場面:</strong> 外音を強く遮りたい時、短時間の強い集中、耳鳴りの知覚を和らげたい時。<br><br><strong>聴き心地:</strong> 効果は強いですが疲れやすいため、長時間より短めの利用と中くらいの音量が向いています。', pinkTitle: 'ピンクノイズ', pinkCopy: '<strong>特徴:</strong> やわらかく均整の取れたノイズです。高音がなだらかに抑えられているため、ホワイトノイズより自然で、集中も保ちやすい音です。<br><br><strong>印象:</strong> 一定の雨音、木々を抜ける風、部屋を満たす穏やかな空気の流れのように聞こえます。<br><br><strong>向いている場面:</strong> 集中、勉強、読書、生活音のマスキング、落ち着いた作業空間づくり。<br><br><strong>聴き心地:</strong> 低音の圧が強すぎないので、長めの作業中にも流しやすい音です。',
             greenTitle: 'グリーンノイズ', greenCopy: '<strong>特徴:</strong> スペクトルの中央を中心にしたノイズ。エネルギーの多くが500 Hz付近に集まり、深い低音と明るい高音はやわらかく抑えられています。<br><br><strong>聞こえ方:</strong> 静かな小川、葉ずれの音、遠くの森のよう。シューという音もゴーという音もなく、豊かで自然です。<br><br><strong>よく使われる場面:</strong> リラックス、読書、眠る前のひととき、ホワイトノイズよりやわらかくブラウンノイズより軽い穏やかな背景音として。<br><br><strong>聴き心地:</strong> 高音も低音も耳を圧迫しないので、長時間でも快適です。', brownTitle: 'ブラウンノイズ', brownCopy: '<strong>特徴:</strong> 低く深く、包み込むようなノイズです。高音が大きく減り、低音が前に出るため、安心感や接地感が出やすい音です。<br><br><strong>印象:</strong> 遠い波音、壁越しの滝、深い雨音、やわらかな低い響きのように感じられます。<br><br><strong>向いている場面:</strong> 入眠、緊張を下げたい時、周囲の雑音を隠したい時、頭を静かに切り替えたい時。<br><br><strong>聴き心地:</strong> あたたかく密度のある音です。低音が重くなりすぎないよう、音量は小さめから中くらいが向いています。', rainTitle: '雨', rainCopy: '<strong>特徴:</strong> 自然で反復的、そして親しみやすい音です。動きはありますが、強く注意を引かないのが雨の良さです。<br><br><strong>印象:</strong> 窓に当たる雨、外で静かに降る通り雨、部屋との間にやさしい膜ができるような感覚です。<br><br><strong>向いている場面:</strong> 思考を落ち着かせたい時、静けさをやわらげたい時、読書、休息、空間を少しプライベートに感じたい時。<br><br><strong>聴き心地:</strong> 純粋なノイズより情景があり、やさしく落ち着ける雰囲気のある音です。', clickTitle: 'クリック / 瞬間的な音', clickCopy: '<strong>特徴:</strong> 一瞬で立ち上がり、すぐに消える短い音です。ボタンのクリック、ペンのノック、スイッチの切り替え、メカニカルキーボードの乾いた反応などがこれにあたります。<br><br><strong>心と体への作用:</strong><br>ドーパミンのリセット: 正確なクリックのたびに脳は小さな「完了」の報酬を受け取り、素早いフィードバックでストレスが和らぎます。<br>注意の錨: 単発のクリックが堂々巡りの思考を断ち切り、意識を今この瞬間に戻し、先延ばしの惰性を崩す助けになります。<br>触感の錯覚: やわらかくこもったクリック音は、手の中に密度のある安心できる立体物があるように脳に感じさせます。<br>コントロールとASMR: 完全に予測できる音が大脳辺縁系を落ち着かせ、内側の混乱した感覚を和らげます。<br><br><strong>聴き疲れ:</strong> 自分で意図して鳴らす分には少なめです。ただし近くで他人が不規則にクリックしていると、すぐに強いストレス音になります。<br><br><strong>向いている場面:</strong> 素早く気持ちを地に足つける時、触感による安心、ぼんやり続く緊張をほどきたい時。', orangeTitle: 'オレンジノイズ', orangeCopy: '<strong>特徴:</strong> 超低域をカットしたバランスの良いスペクトルで、重さではなく温かさ、すっきり感、広がりが残ります。<br><br><strong>印象:</strong> ベルベットのような雨、密度のある温かい風、濁らずに雑音を覆うなめらかな音の流れ。<br><br><strong>向いている場面:</strong> 深い集中作業、長時間のコーディング、執筆、騒がしい場所で眠気に傾かずに集中を守りたい時。<br><br><strong>聴き心地:</strong> 長時間でもとても快適です。低音の圧も鋭い高音も避けているため、何時間でも流しやすいスペクトルのひとつです。', infraTitle: 'インフラレッドノイズ', infraCopy: '<strong>特徴:</strong> 可聴域をほぼ取り除いた、極端な超低域の圧力です。音というより、低周波の塊に満たされた密閉空間のように感じられます。<br><br><strong>印象:</strong> 惑星のうなり、加圧されたシェルター、厚い壁の向こうで動く大型機械。<br><br><strong>向いている場面:</strong> 緊急の頭のリセット、重い工業的な低音の遮断、うるさい頭の中のおしゃべりを短時間止めて回復したい時。<br><br><strong>聴き心地:</strong> 非常に身体的で、疲れやすいこともあります。音量は小さめから中くらいにして、短めのセッションで使ってください。', peopleTitle: 'ピープル', peopleCopy: '<strong>特徴:</strong> 人々のやわらかなざわめき。言葉にならない声、足音、カップの音、静かな動き。注意を奪うものはないのに、空間に生気が感じられます。<br><br><strong>印象:</strong> 午後のカフェ、にぎやかなホール、和やかな集まり、隣の部屋のバー。<br><br><strong>向いている場面:</strong> 静けさが重く感じる時の仕事や勉強、家でひとりの寂しさを和らげたい時、「ボディダブリング」効果――静かな誰かの気配があると始めやすく、続けやすくなります。<br><br><strong>聴き心地:</strong> 温かくなじみのある音です。声がひとつの穏やかな質感に溶け込むよう、小さめから中くらいの音量で背景に流してください。' },
         paywall: { ...I18N.en.paywall, ownedTitle: 'プレミアム有効', ownedSubtitle: 'ありがとうございます!すべてのサウンド、スキン、テーマが永久に使えます。', done: '完了', title: 'サウンド、スキン、テーマを解放', subtitle: 'リラックス体験を深める', buy: 'プレミアムを解放', restore: '購入を復元', connecting: 'ストアに接続しています...', pending: '購入は保留中か、確認できませんでした。', unavailable: '購入は利用できません。', none: '有効な購入が見つかりません。', restoreUnavailable: 'このバージョンでは購入の復元はまだ利用できません。' },
-        rating: { ...I18N.en.rating, title: 'Digital Fidgetを楽しんでいますか？', copy: '短い評価が、落ち着ける瞬間を探す人の助けになります。', choose: '評価を選択', rate: 'ストアで評価', later: '今はしない', star: count => `${count}つ星` },
+        rating: { ...I18N.en.rating, title: 'ASMR Fidgetを楽しんでいますか？', copy: '短い評価が、落ち着ける瞬間を探す人の助けになります。', choose: '評価を選択', rate: 'ストアで評価', later: '今はしない', star: count => `${count}つ星` },
         update: { title: 'アップデートがあります', copy: '最新の改善と修正を含む新しいバージョンが Google Play で利用できます。', action: 'Google Play で更新', later: '後で', accountAction: 'アップデートあり' }
         ,fallback: { singleSound: '触覚的なクリック音', continuousSound: 'リラックス用のループ音' }
     };
@@ -8761,7 +8877,7 @@
         knowledge: { ...I18N.en.knowledge, title: 'Guide des sons', subtitle: 'Quelques mots sur les couleurs de bruit.', whiteTitle: 'Bruit blanc', whiteCopy: '<strong>Sensation générale :</strong> Un signal uniforme et technique, réparti sur tout le spectre audible. Il paraît brillant, dense et très direct.<br><br><strong>À quoi ça ressemble :</strong> Une neige télévisée, une radio non réglée ou un sable acoustique très net qui recouvre instantanément les petits détails autour.<br><br><strong>Utile pour :</strong> Masquer fortement les sons extérieurs, tenir une courte session de focus intense et atténuer la perception des acouphènes.<br><br><strong>À l’écoute :</strong> Très efficace, mais plus fatigant que le bruit rose ou brun. Mieux en sessions courtes et à volume modéré.', pinkTitle: 'Bruit rose', pinkCopy: '<strong>Sensation générale :</strong> Doux et équilibré. Les aigus sont plus feutrés que dans le bruit blanc, ce qui le rend plus naturel tout en gardant de la clarté mentale.<br><br><strong>À quoi ça ressemble :</strong> Une pluie régulière, du vent dans les arbres ou un souffle calme qui remplit la pièce sans agresser l’oreille.<br><br><strong>Utile pour :</strong> Se concentrer, étudier, lire, masquer les conversations autour de soi et installer une bulle de travail apaisante.<br><br><strong>À l’écoute :</strong> Confortable sur des sessions longues, car il reste présent sans trop charger le bas du spectre.',
             greenTitle: 'Bruit vert', greenCopy: '<strong>Ressenti :</strong> Centré sur le milieu du spectre. Le bruit vert concentre l’essentiel de son énergie autour de 500 Hz et atténue doucement les graves profonds comme les aigus brillants.<br><br><strong>À quoi il ressemble :</strong> Un ruisseau paisible, des feuilles qui bruissent ou une forêt lointaine : plein et naturel, sans souffle ni grondement.<br><br><strong>Souvent utilisé pour :</strong> Se détendre, lire, se préparer au sommeil, et créer un fond calme plus doux que le bruit blanc et plus léger que le bruit brun.<br><br><strong>Sensation d’écoute :</strong> Confortable sur de longues séances, car ni les aigus ni les graves ne fatiguent l’oreille.', brownTitle: 'Bruit brun', brownCopy: '<strong>Sensation générale :</strong> Plus grave, plus profond et plus dense. Le haut du spectre s’efface davantage, ce qui donne une impression de chaleur et d’ancrage.<br><br><strong>À quoi ça ressemble :</strong> Un ressac lointain, une cascade derrière un mur, une pluie épaisse ou un roulement grave et doux qui enveloppe les autres sons.<br><br><strong>Utile pour :</strong> S’endormir, relâcher le système nerveux, bloquer le chaos sonore ambiant et décompresser vite après une charge mentale intense.<br><br><strong>À l’écoute :</strong> Chaud et enveloppant. Mieux vaut le garder à volume faible ou moyen pour que les basses restent apaisantes.', rainTitle: 'Pluie', rainCopy: '<strong>Sensation générale :</strong> Une texture naturelle, répétitive et familière. La pluie apporte du mouvement sans demander d’attention.<br><br><strong>À quoi ça ressemble :</strong> Des gouttes sur une vitre, une averse calme dehors, comme un voile doux entre toi et le reste de la pièce.<br><br><strong>Utile pour :</strong> Calmer les pensées rapides, adoucir le silence, lire, ralentir et rendre l’espace plus intime.<br><br><strong>À l’écoute :</strong> Atmosphérique et douce, idéale si tu veux quelque chose de relaxant mais moins abstrait qu’un bruit pur.', clickTitle: 'Clics / sons percussifs', clickCopy: '<strong>Sensation générale :</strong> Des sons très courts, avec une attaque instantanée et une extinction rapide : clic de bouton, tapotement de stylo, interrupteur qui claque, réponse sèche d’un clavier mécanique.<br><br><strong>Effet psychosomatique :</strong><br>Reset de dopamine : chaque clic précis offre au cerveau une petite récompense de boucle bouclée et réduit le stress par un micro-retour immédiat.<br>Ancre d’attention : un clic isolé coupe les spirales de pensées, ramène dans l’instant présent et aide à casser l’inertie de la procrastination.<br>Illusion tactile : des clics doux et feutrés font croire au cerveau qu’il tient un objet 3D plus dense, plus rassurant et plus réel.<br>Contrôle et ASMR : la prévisibilité totale du son calme le système limbique et atténue la sensation de chaos intérieur.<br><br><strong>Fatigue d’écoute :</strong> Faible quand c’est ton propre retour volontaire. Mais les clics aléatoires de quelqu’un d’autre deviennent vite très irritants.<br><br><strong>Idéal pour :</strong> Se recentrer vite, se rassurer par le toucher et relâcher une tension de fond.', orangeTitle: 'Bruit orange', orangeCopy: '<strong>Sensation générale :</strong> Un spectre de transition équilibré, sans infra-graves, qui reste chaud, net et spacieux plutôt que lourd.<br><br><strong>À quoi ça ressemble :</strong> Une pluie veloutée, un vent chaud et dense ou un flux lisse qui masque les distractions sans devenir boueux.<br><br><strong>Utile pour :</strong> Le travail profond, les longues sessions de code, l’écriture et protéger sa concentration dans un lieu bruyant sans glisser vers le sommeil.<br><br><strong>À l’écoute :</strong> Très confortable dans la durée. Il évite à la fois la pression des basses et les aigus tranchants : l’un des spectres les plus faciles à garder des heures.', infraTitle: 'Bruit infrarouge', infraCopy: '<strong>Sensation générale :</strong> Une pression extrême dans les infra-graves, le spectre audible presque entièrement retiré. C’est moins un son qu’une chambre close remplie d’une masse basse fréquence.<br><br><strong>À quoi ça ressemble :</strong> Un bourdonnement planétaire, un bunker pressurisé ou une grosse machinerie derrière des murs épais.<br><br><strong>Utile pour :</strong> Un reset mental d’urgence, bloquer un grondement industriel lourd et couper un bavardage intérieur bruyant le temps de récupérer.<br><br><strong>À l’écoute :</strong> Très physique et parfois fatigant. Garde un volume faible à moyen et utilise-le en sessions courtes.', peopleTitle: 'People', peopleCopy: '<strong>Sensation générale :</strong> Le doux brouhaha des autres : des voix sans mots, des pas, des tasses et un mouvement tranquille. Rien ne réclame ton attention, mais l’espace semble vivant.<br><br><strong>À quoi ça ressemble :</strong> Un café l’après-midi, un hall animé, une réunion amicale ou un bar dans la pièce d’à côté.<br><br><strong>Utile pour :</strong> Travailler ou étudier quand le silence pèse, se sentir moins seul chez soi, et l’effet « body doubling » : une présence discrète qui aide à commencer et à continuer.<br><br><strong>À l’écoute :</strong> Chaleureux et familier. Garde-le en fond à volume faible ou moyen pour que les voix se fondent en une texture calme.' },
         paywall: { ...I18N.en.paywall, ownedTitle: 'Premium est actif', ownedSubtitle: 'Merci ! Tous les sons, skins et thèmes sont à toi pour toujours.', done: 'OK', title: 'Débloquer sons, skins et thèmes', subtitle: 'Rends ton moment de détente plus profond', buy: 'Débloquer Premium', restore: 'Restaurer l’achat', connecting: 'Connexion à la boutique...', pending: 'L’achat est en attente ou n’a pas pu être vérifié.', unavailable: 'Les achats ne sont pas disponibles.', none: 'Aucun achat actif trouvé.', restoreUnavailable: 'La restauration des achats n’est pas encore disponible dans cette version.' },
-        rating: { ...I18N.en.rating, title: 'Tu aimes Digital Fidget ?', copy: 'Une note rapide aide d’autres personnes à trouver un moment plus calme.', choose: 'Choisir une note', rate: 'Noter dans le store', later: 'Pas maintenant', star: count => `${count} étoile${count > 1 ? 's' : ''}` },
+        rating: { ...I18N.en.rating, title: 'Tu aimes ASMR Fidget ?', copy: 'Une note rapide aide d’autres personnes à trouver un moment plus calme.', choose: 'Choisir une note', rate: 'Noter dans le store', later: 'Pas maintenant', star: count => `${count} étoile${count > 1 ? 's' : ''}` },
         update: { title: 'Mise à jour disponible', copy: 'Une nouvelle version avec les dernières améliorations et corrections est disponible sur Google Play.', action: 'Mettre à jour dans Google Play', later: 'Plus tard', accountAction: 'Mise à jour disponible' }
         ,fallback: { singleSound: 'Son de clic tactile', continuousSound: 'Son relaxant en boucle' }
     };
@@ -8777,7 +8893,7 @@
         knowledge: { ...I18N.en.knowledge, title: 'Sound-Guide', subtitle: 'Kurz erklärt: die Farben des Rauschens.', whiteTitle: 'Weißes Rauschen', whiteCopy: '<strong>Grundgefühl:</strong> Ein gleichmäßig verteilter technischer Klang über das ganze hörbare Spektrum. Dadurch wirkt er hell, dicht und sehr direkt.<br><br><strong>Klingt wie:</strong> Fernsehrauschen, ein nicht eingestelltes Radio oder akustischer Sand, der kleine Details in der Umgebung sofort überdeckt.<br><br><strong>Hilft oft bei:</strong> Radikalem Abschirmen äußerer Geräusche, kurzen harten Fokus-Sessions und beim Dämpfen der Wahrnehmung von Tinnitus.<br><br><strong>Hörgefühl:</strong> Sehr wirksam, aber ermüdender als rosa oder braunes Rauschen. Besser in kürzeren Sessions und bei mittlerer Lautstärke.', pinkTitle: 'Rosa Rauschen', pinkCopy: '<strong>Grundgefühl:</strong> Weich und ausgewogen. Die Höhen sind sanfter als bei weißem Rauschen, dadurch wirkt es natürlicher und hält den Kopf trotzdem klar genug für Fokus.<br><br><strong>Klingt wie:</strong> Gleichmäßiger Regen, Wind in Bäumen oder ein ruhiger Luftteppich im Raum ohne scharfes Zischen.<br><br><strong>Hilft oft bei:</strong> Konzentration, Lernen, Lesen, dem Ausblenden von Gesprächen und dem Aufbau einer ruhigen Arbeitsblase.<br><br><strong>Hörgefühl:</strong> Gut für längere Sessions, weil es präsent bleibt, ohne mit zu viel Bass zu drücken.',
             greenTitle: 'Grünes Rauschen', greenCopy: '<strong>Grundgefühl:</strong> Auf die Mitte des Spektrums ausgerichtet. Grünes Rauschen bündelt den Großteil seiner Energie um 500 Hz und blendet tiefe Bässe und helle Höhen sanft aus.<br><br><strong>Woran es erinnert:</strong> Ein ruhiger Bach, raschelnde Blätter oder ein ferner Wald: voll und natürlich, ohne Zischen oder Grollen.<br><br><strong>Häufig genutzt für:</strong> Entspannen, Lesen, das Abschalten vor dem Schlafen und einen ruhigen Hintergrund, weicher als weißes und leichter als braunes Rauschen.<br><br><strong>Hörgefühl:</strong> Angenehm für lange Sessions, weil weder Höhen noch Tiefen auf das Ohr drücken.', brownTitle: 'Braunes Rauschen', brownCopy: '<strong>Grundgefühl:</strong> Tiefer, dunkler und dichter. Die hohen Frequenzen treten stark zurück, während der Bass mehr Wärme und ein geerdetes Gefühl gibt.<br><br><strong>Klingt wie:</strong> Ferne Brandung, ein Wasserfall hinter einer Wand, starker Regen oder ein weiches tiefes Grollen, das andere Geräusche umhüllt.<br><br><strong>Hilft oft bei:</strong> Einschlafen, Herunterregeln des Nervensystems, Abschirmen chaotischer Umgebung und schnellem sensorischem Reset.<br><br><strong>Hörgefühl:</strong> Warm und schwerer. Am besten leise bis mittel laut, damit die Tiefen beruhigen statt zu ermüden.', rainTitle: 'Regen', rainCopy: '<strong>Grundgefühl:</strong> Natürlich, wiederholend und vertraut. Regen bringt Bewegung in die Stille, ohne Aufmerksamkeit einzufordern.<br><br><strong>Klingt wie:</strong> Tropfen am Fenster, ein leiser Schauer draußen oder ein sanfter Vorhang zwischen dir und dem Rest des Raums.<br><br><strong>Hilft oft bei:</strong> Rasende Gedanken beruhigen, Stille weicher machen, Lesen, Abschalten und einem Raum mehr Geborgenheit geben.<br><br><strong>Hörgefühl:</strong> Sanft und atmosphärisch, besonders wenn du etwas Beruhigendes willst, das weniger abstrakt ist als reines Rauschen.', clickTitle: 'Klicks / impulsartige Klänge', clickCopy: '<strong>Grundgefühl:</strong> Kurze Impulsklänge mit explosivem, sofortigem Einsatz und sehr schnellem Abklingen: Button-Klicks, Kugelschreiber-Tippen, Schalter-Schnappen, die trockene Antwort einer mechanischen Tastatur.<br><br><strong>Psychosomatische Wirkung:</strong><br>Dopamin-Reset: Jeder präzise Klick gibt dem Gehirn ein kleines Belohnungssignal für eine abgeschlossene Schleife und senkt Stress durch schnelles Mikro-Feedback.<br>Aufmerksamkeitsanker: Einzelne Klicks unterbrechen kreisende Gedanken, holen dich ins Hier und Jetzt zurück und helfen, Aufschieben zu durchbrechen.<br>Taktile Illusion: Weiche, gedämpfte Klicks lassen das Gehirn ein dichteres, sichereres, greifbares 3D-Objekt in der Hand spüren.<br>Kontrolle und ASMR: Die völlige Vorhersehbarkeit des Klangs beruhigt das limbische System und mindert das Gefühl inneren Chaos.<br><br><strong>Hörermüdung:</strong> Gering, wenn es dein eigenes bewusstes Feedback ist. Zufälliges Klicken anderer in der Nähe wird dagegen schnell zum starken Störgeräusch.<br><br><strong>Am besten für:</strong> Schnelles Erden, beruhigendes Tastgefühl und das Lösen unterschwelliger Anspannung.', orangeTitle: 'Oranges Rauschen', orangeCopy: '<strong>Grundgefühl:</strong> Ein ausgewogenes Übergangsspektrum ohne Tiefbass – dadurch warm, klar und weiträumig statt schwer.<br><br><strong>Klingt wie:</strong> Samtiger Regen, dichter warmer Wind oder ein gleichmäßiger Klangteppich, der Ablenkungen überdeckt, ohne matschig zu werden.<br><br><strong>Hilft oft bei:</strong> Deep Work, langen Coding-Sessions, Schreiben und dem Schutz des Fokus an lauten Orten, ohne dass das Gehirn in Richtung Schlaf kippt.<br><br><strong>Hörgefühl:</strong> Auch über lange Zeit sehr angenehm. Es vermeidet Druck im Bass und scharfe Höhen und lässt sich daher stundenlang laufen.', infraTitle: 'Infrarotes Rauschen', infraCopy: '<strong>Grundgefühl:</strong> Extremer Tiefbassdruck, das hörbare Spektrum fast vollständig entfernt. Es wirkt weniger wie ein Klang als wie ein abgeschlossener Raum voller tieffrequenter Masse.<br><br><strong>Klingt wie:</strong> Ein planetares Brummen, ein Bunker unter Druck oder schwere Maschinen hinter dicken Wänden.<br><br><strong>Hilft oft bei:</strong> Einem mentalen Not-Reset, dem Ausblenden schweren Industriedröhnens und dem kurzen Abschalten lauter innerer Stimmen zur Erholung.<br><br><strong>Hörgefühl:</strong> Sehr körperlich und kann ermüden. Leise bis mittel laut halten und in kürzeren Sessions nutzen.', peopleTitle: 'People', peopleCopy: '<strong>Grundgefühl:</strong> Das sanfte Gemurmel anderer Menschen: Stimmen ohne Worte, Schritte, Tassen und ruhige Bewegung. Nichts fordert deine Aufmerksamkeit, und doch wirkt der Raum lebendig.<br><br><strong>Klingt wie:</strong> Ein Café am Nachmittag, eine belebte Halle, ein freundliches Treffen oder eine Bar im Nebenraum.<br><br><strong>Hilft oft bei:</strong> Arbeiten oder Lernen, wenn Stille zu laut wirkt, sich zu Hause weniger allein fühlen und dem „Body Doubling“-Effekt: Stille Gesellschaft macht es leichter, anzufangen und dranzubleiben.<br><br><strong>Hörgefühl:</strong> Warm und vertraut. Leise bis mittel laut im Hintergrund lassen, damit die Stimmen zu einer ruhigen Textur verschmelzen.' },
         paywall: { ...I18N.en.paywall, ownedTitle: 'Premium ist aktiv', ownedSubtitle: 'Danke! Alle Sounds, Skins und Themes gehören dir für immer.', done: 'Fertig', title: 'Sounds, Skins und Themes freischalten', subtitle: 'Mach deine Entspannung tiefer', buy: 'Premium freischalten', restore: 'Kauf wiederherstellen', connecting: 'Verbindung zum Store...', pending: 'Der Kauf ist ausstehend oder konnte nicht bestätigt werden.', unavailable: 'Käufe sind nicht verfügbar.', none: 'Kein aktiver Kauf gefunden.', restoreUnavailable: 'Käufe wiederherstellen ist in dieser Version noch nicht verfügbar.' },
-        rating: { ...I18N.en.rating, title: 'Gefällt dir Digital Fidget?', copy: 'Eine kurze Bewertung hilft anderen, einen ruhigeren Moment zu finden.', choose: 'Bewertung auswählen', rate: 'Im Store bewerten', later: 'Nicht jetzt', star: count => `${count} Stern${count > 1 ? 'e' : ''}` },
+        rating: { ...I18N.en.rating, title: 'Gefällt dir ASMR Fidget?', copy: 'Eine kurze Bewertung hilft anderen, einen ruhigeren Moment zu finden.', choose: 'Bewertung auswählen', rate: 'Im Store bewerten', later: 'Nicht jetzt', star: count => `${count} Stern${count > 1 ? 'e' : ''}` },
         update: { title: 'Update verfügbar', copy: 'Eine neue Version mit den neuesten Verbesserungen und Fehlerbehebungen ist bei Google Play verfügbar.', action: 'In Google Play aktualisieren', later: 'Später', accountAction: 'Update verfügbar' }
         ,fallback: { singleSound: 'Taktiler Klicksound', continuousSound: 'Loopender Entspannungssound' }
     };
@@ -8793,7 +8909,7 @@
         knowledge: { ...I18N.en.knowledge, title: 'Guía de sonidos', subtitle: 'Una nota breve sobre los colores del ruido.', whiteTitle: 'Ruido blanco', whiteCopy: '<strong>Sensación general:</strong> Una señal técnica uniforme repartida por todo el espectro audible. Se siente brillante, densa y muy directa.<br><br><strong>A qué se parece:</strong> La estática del televisor, una radio sin sintonizar o arena acústica que tapa de inmediato los detalles pequeños del entorno.<br><br><strong>Suele servir para:</strong> Aislar con fuerza sonidos externos, sesiones cortas de enfoque intenso y reducir la percepción del tinnitus.<br><br><strong>Al escucharlo:</strong> Es muy eficaz, pero fatiga más rápido que el ruido rosa o marrón. Mejor en sesiones cortas y con volumen moderado.', pinkTitle: 'Ruido rosa', pinkCopy: '<strong>Sensación general:</strong> Suave y equilibrado. Los agudos están más contenidos que en el ruido blanco, así que se siente más natural sin perder claridad mental.<br><br><strong>A qué se parece:</strong> Lluvia constante, viento entre árboles o un fondo de aire sereno que llena el espacio sin sonar áspero.<br><br><strong>Suele servir para:</strong> Concentrarse, estudiar, leer, tapar conversaciones cercanas y crear una burbuja de trabajo tranquila.<br><br><strong>Al escucharlo:</strong> Resulta cómodo durante sesiones largas porque está presente sin empujar demasiado los graves.',
             greenTitle: 'Ruido verde', greenCopy: '<strong>Sensación:</strong> Centrado en la mitad del espectro. El ruido verde concentra la mayor parte de su energía alrededor de 500 Hz y suaviza tanto los graves profundos como los agudos brillantes.<br><br><strong>A qué se parece:</strong> Un arroyo tranquilo, hojas que se mecen o un bosque lejano: lleno y natural, sin siseo ni retumbo.<br><br><strong>Se usa a menudo para:</strong> Relajarse, leer, prepararse para dormir y crear un fondo tranquilo, más suave que el ruido blanco y más ligero que el marrón.<br><br><strong>Al escucharlo:</strong> Cómodo en sesiones largas, porque ni los agudos ni los graves presionan el oído.', brownTitle: 'Ruido marrón', brownCopy: '<strong>Sensación general:</strong> Más bajo, profundo y denso. Reduce mucho la parte aguda y se apoya en los graves, lo que da una sensación de refugio y aterrizaje.<br><br><strong>A qué se parece:</strong> Oleaje lejano, una cascada detrás de una pared, lluvia espesa o un rumor grave y suave que envuelve otros sonidos.<br><br><strong>Suele servir para:</strong> Dormir, bajar revoluciones, bloquear entornos caóticos y hacer una descompresión sensorial rápida.<br><br><strong>Al escucharlo:</strong> Cálido y pesado. Va mejor a volumen bajo o medio para que los graves relajen sin fatigar.', rainTitle: 'Lluvia', rainCopy: '<strong>Sensación general:</strong> Una textura natural, repetitiva y familiar. La lluvia aporta movimiento sin pedir atención.<br><br><strong>A qué se parece:</strong> Gotas en la ventana, una lluvia tranquila afuera o una cortina suave entre tú y el resto de la habitación.<br><br><strong>Suele servir para:</strong> Bajar pensamientos acelerados, suavizar el silencio, leer, descansar y hacer que el espacio se sienta más íntimo.<br><br><strong>Al escucharlo:</strong> Es suave y atmosférico, ideal si quieres algo calmante pero menos abstracto que un ruido puro.', clickTitle: 'Clics / sonidos de impulso', clickCopy: '<strong>Sensación general:</strong> Sonidos cortos con un ataque instantáneo y explosivo y una caída muy rápida: clics de botón, golpecitos de bolígrafo, interruptores que saltan o la respuesta seca de un teclado mecánico.<br><br><strong>Efecto psicosomático:</strong><br>Reinicio de dopamina: cada clic preciso da al cerebro una pequeña señal de recompensa por cerrar un ciclo y reduce el estrés con micro-respuestas rápidas.<br>Ancla de atención: los clics aislados cortan las espirales de pensamiento, devuelven la atención al presente y ayudan a romper la inercia de la procrastinación.<br>Ilusión táctil: los clics suaves y apagados hacen sentir al cerebro un objeto 3D más denso, seguro y físico en la mano.<br>Control y ASMR: la total previsibilidad del sonido calma el sistema límbico y reduce la sensación de caos interno.<br><br><strong>Fatiga auditiva:</strong> Baja cuando es tu propia respuesta intencionada. Pero los clics aleatorios de otra persona cerca se vuelven muy irritantes enseguida.<br><br><strong>Ideal para:</strong> Centrarse rápido, la calma a través del tacto y soltar la tensión de fondo.', orangeTitle: 'Ruido naranja', orangeCopy: '<strong>Sensación general:</strong> Un espectro de transición equilibrado sin subgraves, que se mantiene cálido, limpio y amplio en lugar de pesado.<br><br><strong>A qué se parece:</strong> Lluvia aterciopelada, un viento cálido y denso o un flujo suave que tapa las distracciones sin volverse turbio.<br><br><strong>Suele servir para:</strong> Trabajo profundo, sesiones largas de programación, escritura y proteger la concentración en lugares ruidosos sin inclinar al cerebro hacia el sueño.<br><br><strong>Al escucharlo:</strong> Muy cómodo durante mucho tiempo. Evita tanto la presión de los graves como los agudos cortantes, así que es de los espectros más fáciles de mantener durante horas.', infraTitle: 'Ruido infrarrojo', infraCopy: '<strong>Sensación general:</strong> Una presión extrema de subgraves con el espectro audible casi eliminado. Se siente menos como un sonido y más como una cámara sellada llena de masa de baja frecuencia.<br><br><strong>A qué se parece:</strong> Un zumbido planetario, un búnker presurizado o maquinaria pesada tras muros gruesos.<br><br><strong>Suele servir para:</strong> Un reinicio mental de emergencia, bloquear un retumbar industrial pesado y apagar el ruido interno durante un breve tiempo de recuperación.<br><br><strong>Al escucharlo:</strong> Muy físico y puede cansar. Mantén un volumen bajo o medio y úsalo en sesiones cortas.', peopleTitle: 'People', peopleCopy: '<strong>Sensación general:</strong> El suave murmullo de otras personas: voces sin palabras, pasos, tazas y un movimiento tranquilo. Nada reclama tu atención, pero el espacio se siente vivo.<br><br><strong>A qué se parece:</strong> Una cafetería por la tarde, un vestíbulo concurrido, una reunión amistosa o un bar en la habitación de al lado.<br><br><strong>Suele servir para:</strong> Trabajar o estudiar cuando el silencio pesa, sentirse menos solo en casa y el efecto «body doubling»: una compañía tranquila que ayuda a empezar y a seguir.<br><br><strong>Al escucharlo:</strong> Cálido y familiar. Déjalo de fondo a volumen bajo o medio para que las voces se fundan en una textura serena.' },
         paywall: { ...I18N.en.paywall, ownedTitle: 'Premium está activo', ownedSubtitle: '¡Gracias! Todos los sonidos, skins y temas son tuyos para siempre.', done: 'Listo', title: 'Desbloquea sonidos, skins y temas', subtitle: 'Eleva tu momento de calma', buy: 'Desbloquear Premium', restore: 'Restaurar compra', connecting: 'Conectando con la tienda...', pending: 'La compra está pendiente o no se pudo verificar.', unavailable: 'Las compras no están disponibles.', none: 'No se encontró ninguna compra activa.', restoreUnavailable: 'Restaurar compras aún no está disponible en esta versión.' },
-        rating: { ...I18N.en.rating, title: '¿Te gusta Digital Fidget?', copy: 'Una valoración rápida ayuda a más personas a encontrar un momento de calma.', choose: 'Elige una valoración', rate: 'Valorar en la tienda', later: 'Ahora no', star: count => `${count} estrella${count > 1 ? 's' : ''}` },
+        rating: { ...I18N.en.rating, title: '¿Te gusta ASMR Fidget?', copy: 'Una valoración rápida ayuda a más personas a encontrar un momento de calma.', choose: 'Elige una valoración', rate: 'Valorar en la tienda', later: 'Ahora no', star: count => `${count} estrella${count > 1 ? 's' : ''}` },
         update: { title: 'Actualización disponible', copy: 'Hay una nueva versión con las últimas mejoras y correcciones en Google Play.', action: 'Actualizar en Google Play', later: 'Más tarde', accountAction: 'Actualización disponible' }
         ,fallback: { singleSound: 'Sonido de clic táctil', continuousSound: 'Sonido relajante en bucle' }
     };
@@ -8809,7 +8925,7 @@
         knowledge: { ...I18N.en.knowledge, title: 'Guia de sons', subtitle: 'Uma nota rápida sobre as cores do ruído.', whiteTitle: 'Ruído branco', whiteCopy: '<strong>Sensação geral:</strong> Um sinal técnico uniforme distribuído por todo o espectro audível. Ele soa brilhante, denso e muito direto.<br><br><strong>Lembra o quê:</strong> Estática de TV, rádio fora de sintonia ou areia acústica cobrindo imediatamente os pequenos detalhes do ambiente.<br><br><strong>Costuma ajudar em:</strong> Isolar agressivamente sons externos, sessões curtas de foco intenso e reduzir a percepção do zumbido.<br><br><strong>Ao ouvir:</strong> É muito eficaz, mas cansa mais rápido do que o ruído rosa ou marrom. Funciona melhor em sessões curtas e volume moderado.', pinkTitle: 'Ruído rosa', pinkCopy: '<strong>Sensação geral:</strong> Suave e equilibrado. Os agudos ficam mais contidos do que no ruído branco, então ele soa mais natural sem perder clareza para manter o foco.<br><br><strong>Lembra o quê:</strong> Chuva constante, vento nas árvores ou um fundo de ar calmo preenchendo o ambiente sem aspereza.<br><br><strong>Costuma ajudar em:</strong> Foco, estudo, leitura, mascarar conversas ao redor e criar uma bolha de trabalho tranquila.<br><br><strong>Ao ouvir:</strong> É confortável por períodos mais longos, porque permanece presente sem pressionar demais os graves.',
             greenTitle: 'Ruído verde', greenCopy: '<strong>Sensação:</strong> Centrado no meio do espectro. O ruído verde concentra a maior parte da energia em torno de 500 Hz e suaviza tanto os graves profundos quanto os agudos brilhantes.<br><br><strong>Com o que se parece:</strong> Um riacho tranquilo, folhas farfalhando ou uma floresta distante: cheio e natural, sem chiado nem ronco.<br><br><strong>Muito usado para:</strong> Relaxar, ler, se preparar para dormir e criar um fundo calmo, mais suave que o ruído branco e mais leve que o marrom.<br><br><strong>Ao ouvir:</strong> Confortável em sessões longas, porque nem os agudos nem os graves pressionam o ouvido.', brownTitle: 'Ruído marrom', brownCopy: '<strong>Sensação geral:</strong> Mais baixo, profundo e denso. A parte aguda quase desaparece e os graves trazem sensação de abrigo e aterramento.<br><br><strong>Lembra o quê:</strong> Ondas distantes, uma cachoeira atrás da parede, chuva pesada ou um ronco grave e macio cobrindo outros sons.<br><br><strong>Costuma ajudar em:</strong> Dormir, desacelerar o sistema nervoso, bloquear ambientes caóticos e fazer uma descompressão sensorial rápida.<br><br><strong>Ao ouvir:</strong> Quente e encorpado. Funciona melhor em volume baixo ou médio para que os graves acalmem sem cansar.', rainTitle: 'Chuva', rainCopy: '<strong>Sensação geral:</strong> Uma textura natural, repetitiva e familiar. A chuva traz movimento sem exigir sua atenção.<br><br><strong>Lembra o quê:</strong> Gotas na janela, uma chuva calma lá fora ou uma cortina suave entre você e o resto do ambiente.<br><br><strong>Costuma ajudar em:</strong> Acalmar pensamentos acelerados, suavizar o silêncio, ler, descansar e deixar o espaço mais acolhedor e privado.<br><br><strong>Ao ouvir:</strong> É gentil e atmosférico, ótimo quando você quer algo calmante, mas menos abstrato do que um ruído puro.', clickTitle: 'Cliques / sons de impulso', clickCopy: '<strong>Sensação geral:</strong> Sons curtos com ataque instantâneo e explosivo e decaimento muito rápido: cliques de botão, batidinhas de caneta, interruptores estalando e a resposta seca de um teclado mecânico.<br><br><strong>Efeito psicossomático:</strong><br>Reset de dopamina: cada clique preciso dá ao cérebro um pequeno sinal de recompensa por fechar um ciclo e reduz o estresse com microrespostas rápidas.<br>Âncora de atenção: cliques isolados interrompem espirais de pensamento, trazem a atenção de volta ao presente e ajudam a quebrar a inércia da procrastinação.<br>Ilusão tátil: cliques suaves e abafados fazem o cérebro sentir um objeto 3D mais denso, seguro e físico na mão.<br>Controle e ASMR: a total previsibilidade do som acalma o sistema límbico e reduz a sensação de caos interno.<br><br><strong>Cansaço auditivo:</strong> Baixo quando é o seu próprio retorno intencional. Mas cliques aleatórios de outra pessoa por perto logo se tornam muito irritantes.<br><br><strong>Ideal para:</strong> Aterrar a mente rapidamente, conforto pelo toque e liberar a tensão de fundo.', orangeTitle: 'Ruído laranja', orangeCopy: '<strong>Sensação geral:</strong> Um espectro de transição equilibrado sem subgraves, que continua quente, limpo e amplo em vez de pesado.<br><br><strong>Lembra o quê:</strong> Chuva aveludada, vento quente e denso ou um fluxo suave que mascara distrações sem ficar embolado.<br><br><strong>Costuma ajudar em:</strong> Trabalho profundo, longas sessões de programação, escrita e proteger o foco em lugares barulhentos sem empurrar o cérebro para o sono.<br><br><strong>Ao ouvir:</strong> Muito confortável ao longo do tempo. Evita tanto a pressão dos graves quanto os agudos cortantes, por isso é um dos espectros mais fáceis de manter por horas.', infraTitle: 'Ruído infravermelho', infraCopy: '<strong>Sensação geral:</strong> Pressão extrema de subgraves com o espectro audível quase totalmente removido. Parece menos um som e mais uma câmara selada cheia de massa de baixa frequência.<br><br><strong>Lembra o quê:</strong> Um zumbido planetário, um bunker pressurizado ou máquinas pesadas atrás de paredes grossas.<br><br><strong>Costuma ajudar em:</strong> Um reset mental de emergência, bloquear um ronco industrial pesado e desligar o falatório interno por um breve período de recuperação.<br><br><strong>Ao ouvir:</strong> Muito físico e pode cansar. Mantenha volume baixo a médio e use em sessões curtas.', peopleTitle: 'People', peopleCopy: '<strong>Sensação geral:</strong> O murmúrio suave de outras pessoas: vozes sem palavras, passos, xícaras e movimento tranquilo. Nada exige sua atenção, mas o espaço parece vivo.<br><br><strong>Lembra o quê:</strong> Um café à tarde, um saguão movimentado, um encontro entre amigos ou um bar no cômodo ao lado.<br><br><strong>Costuma ajudar em:</strong> Trabalhar ou estudar quando o silêncio pesa, sentir-se menos sozinho em casa e o efeito “body doubling”: uma companhia tranquila que facilita começar e continuar.<br><br><strong>Ao ouvir:</strong> Acolhedor e familiar. Deixe ao fundo em volume baixo a médio para que as vozes se misturem numa textura calma.' },
         paywall: { ...I18N.en.paywall, ownedTitle: 'Premium está ativo', ownedSubtitle: 'Obrigado! Todos os sons, skins e temas são seus para sempre.', done: 'Concluído', title: 'Desbloqueie sons, skins e temas', subtitle: 'Aprofunde seu momento de calma', buy: 'Desbloquear Premium', restore: 'Restaurar compra', connecting: 'Conectando à loja...', pending: 'A compra está pendente ou não pôde ser verificada.', unavailable: 'As compras não estão disponíveis.', none: 'Nenhuma compra ativa encontrada.', restoreUnavailable: 'Restaurar compras ainda não está disponível nesta versão.' },
-        rating: { ...I18N.en.rating, title: 'Gostando do Digital Fidget?', copy: 'Uma avaliação rápida ajuda mais pessoas a encontrar um momento de calma.', choose: 'Escolha uma avaliação', rate: 'Avaliar na loja', later: 'Agora não', star: count => `${count} estrela${count > 1 ? 's' : ''}` },
+        rating: { ...I18N.en.rating, title: 'Gostando do ASMR Fidget?', copy: 'Uma avaliação rápida ajuda mais pessoas a encontrar um momento de calma.', choose: 'Escolha uma avaliação', rate: 'Avaliar na loja', later: 'Agora não', star: count => `${count} estrela${count > 1 ? 's' : ''}` },
         update: { title: 'Atualização disponível', copy: 'Uma nova versão com as melhorias e correções mais recentes está disponível no Google Play.', action: 'Atualizar no Google Play', later: 'Mais tarde', accountAction: 'Atualização disponível' }
         ,fallback: { singleSound: 'Som de clique tátil', continuousSound: 'Som relaxante em loop' }
     };
@@ -8875,42 +8991,42 @@
     };
 
     const THEME_LOCALE_COMPLETIONS = {
-        uk: { classic: 'Класична', night: 'Ніч', arctic: 'Арктика', sage: 'Шавлія', cosmos: 'Космос', blush: 'Рум’янець', obsidian: 'Обсидіан', chocolate: 'Шоколад' },
-        ja: { classic: 'クラシック', night: 'ナイト', arctic: '北極', sage: 'セージ', cosmos: 'コスモス', blush: 'ブラッシュ', obsidian: '黒曜石', chocolate: 'チョコレート' },
-        fr: { classic: 'Classique', night: 'Nuit', arctic: 'Arctique', sage: 'Sauge', cosmos: 'Cosmos', blush: 'Rosé', obsidian: 'Obsidienne', chocolate: 'Chocolat' },
-        de: { classic: 'Klassisch', night: 'Nacht', arctic: 'Arktis', sage: 'Salbei', cosmos: 'Kosmos', blush: 'Rosé', obsidian: 'Obsidian', chocolate: 'Schokolade' },
-        es: { classic: 'Clásico', night: 'Noche', arctic: 'Ártico', sage: 'Salvia', cosmos: 'Cosmos', blush: 'Rubor', obsidian: 'Obsidiana', chocolate: 'Chocolate' },
-        pt: { classic: 'Clássico', night: 'Noite', arctic: 'Ártico', sage: 'Sálvia', cosmos: 'Cosmos', blush: 'Rosado', obsidian: 'Obsidiana', chocolate: 'Chocolate' }
+        uk: { classic: 'Класична', night: 'Ніч', arctic: 'Арктика', sage: 'Шавлія', cosmos: 'Космос', blush: 'Рум’янець', obsidian: 'Обсидіан', chocolate: 'Шоколад', wood: 'Дерево' },
+        ja: { classic: 'クラシック', night: 'ナイト', arctic: '北極', sage: 'セージ', cosmos: 'コスモス', blush: 'ブラッシュ', obsidian: '黒曜石', chocolate: 'チョコレート', wood: 'ウッド' },
+        fr: { classic: 'Classique', night: 'Nuit', arctic: 'Arctique', sage: 'Sauge', cosmos: 'Cosmos', blush: 'Rosé', obsidian: 'Obsidienne', chocolate: 'Chocolat', wood: 'Bois' },
+        de: { classic: 'Klassisch', night: 'Nacht', arctic: 'Arktis', sage: 'Salbei', cosmos: 'Kosmos', blush: 'Rosé', obsidian: 'Obsidian', chocolate: 'Schokolade', wood: 'Holz' },
+        es: { classic: 'Clásico', night: 'Noche', arctic: 'Ártico', sage: 'Salvia', cosmos: 'Cosmos', blush: 'Rubor', obsidian: 'Obsidiana', chocolate: 'Chocolate', wood: 'Madera' },
+        pt: { classic: 'Clássico', night: 'Noite', arctic: 'Ártico', sage: 'Sálvia', cosmos: 'Cosmos', blush: 'Rosado', obsidian: 'Obsidiana', chocolate: 'Chocolate', wood: 'Madeira' }
     };
 
     const INTERFACE_LOCALE_COMPLETIONS = {
         ja: {
             nav: { themes: 'テーマ', sounds: 'サウンド', skins: 'スキン' },
-            actions: { active: '再生中', select: '選択', stop: '停止', preview: name => `${name}を試聴`, addFavorite: name => `${name}をお気に入りに追加`, removeFavorite: name => `${name}をお気に入りから削除`, copied: 'アプリのリンクをコピーしました。', sharePrompt: 'このアプリのリンクを共有：', shareTitle: 'Digital Fidget: Mental ASMR', shareText: '落ち着きを取り戻す触覚リセットを試してみてください。' },
+            actions: { active: '再生中', select: '選択', stop: '停止', preview: name => `${name}を試聴`, addFavorite: name => `${name}をお気に入りに追加`, removeFavorite: name => `${name}をお気に入りから削除`, copied: 'アプリのリンクをコピーしました。', sharePrompt: 'このアプリのリンクを共有：', shareTitle: 'ASMR Fidget: Pink Noise', shareText: '落ち着きを取り戻す触覚リセットを試してみてください。' },
             timer: { open: 'スリープタイマーを開く', decrease: '時間を減らす', increase: '時間を増やす' },
             paywall: { feature1: 'プレミアム触覚スキン', feature2: 'プレミアムサウンドライブラリ', feature3: 'プレミアムビジュアルテーマ', feature4: '広告は一切ありません', lifetime: '永久アクセス' }
         },
         fr: {
             nav: { themes: 'Thèmes', sounds: 'Sons', skins: 'Styles' },
-            actions: { active: 'Actif', select: 'Sélectionner', stop: 'Arrêter', preview: name => `Écouter ${name}`, addFavorite: name => `Ajouter ${name} aux favoris`, removeFavorite: name => `Retirer ${name} des favoris`, copied: 'Lien de l’application copié.', sharePrompt: 'Partager ce lien :', shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Essaie ce rituel tactile pour retrouver le calme.' },
+            actions: { active: 'Actif', select: 'Sélectionner', stop: 'Arrêter', preview: name => `Écouter ${name}`, addFavorite: name => `Ajouter ${name} aux favoris`, removeFavorite: name => `Retirer ${name} des favoris`, copied: 'Lien de l’application copié.', sharePrompt: 'Partager ce lien :', shareTitle: 'ASMR Fidget: Pink Noise', shareText: 'Essaie ce rituel tactile pour retrouver le calme.' },
             timer: { open: 'Ouvrir le minuteur', decrease: 'Réduire la durée', increase: 'Augmenter la durée' },
             paywall: { feature1: 'Styles tactiles Premium', feature2: 'Bibliothèque sonore Premium', feature3: 'Thèmes visuels Premium', feature4: 'Aucune publicité', lifetime: 'Accès à vie' }
         },
         de: {
             nav: { themes: 'Themen', sounds: 'Klänge', skins: 'Stile' },
-            actions: { active: 'Aktiv', select: 'Auswählen', stop: 'Stoppen', preview: name => `${name} anhören`, addFavorite: name => `${name} zu Favoriten hinzufügen`, removeFavorite: name => `${name} aus Favoriten entfernen`, copied: 'App-Link kopiert.', sharePrompt: 'Diesen App-Link teilen:', shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Probiere dieses taktile Ritual für ruhigere Momente.' },
+            actions: { active: 'Aktiv', select: 'Auswählen', stop: 'Stoppen', preview: name => `${name} anhören`, addFavorite: name => `${name} zu Favoriten hinzufügen`, removeFavorite: name => `${name} aus Favoriten entfernen`, copied: 'App-Link kopiert.', sharePrompt: 'Diesen App-Link teilen:', shareTitle: 'ASMR Fidget: Pink Noise', shareText: 'Probiere dieses taktile Ritual für ruhigere Momente.' },
             timer: { open: 'Schlaf-Timer öffnen', decrease: 'Zeit verringern', increase: 'Zeit erhöhen' },
             paywall: { feature1: 'Premium-Interaktionsstile', feature2: 'Premium-Klangbibliothek', feature3: 'Premium-Designs', feature4: 'Keine Werbung', lifetime: 'Lebenslanger Zugriff' }
         },
         es: {
             nav: { themes: 'Temas', sounds: 'Sonidos', skins: 'Estilos' },
-            actions: { active: 'Activo', select: 'Seleccionar', stop: 'Detener', preview: name => `Escuchar ${name}`, addFavorite: name => `Añadir ${name} a favoritos`, removeFavorite: name => `Quitar ${name} de favoritos`, copied: 'Enlace de la app copiado.', sharePrompt: 'Compartir este enlace:', shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Prueba este ritual táctil para recuperar la calma.' },
+            actions: { active: 'Activo', select: 'Seleccionar', stop: 'Detener', preview: name => `Escuchar ${name}`, addFavorite: name => `Añadir ${name} a favoritos`, removeFavorite: name => `Quitar ${name} de favoritos`, copied: 'Enlace de la app copiado.', sharePrompt: 'Compartir este enlace:', shareTitle: 'ASMR Fidget: Pink Noise', shareText: 'Prueba este ritual táctil para recuperar la calma.' },
             timer: { open: 'Abrir temporizador', decrease: 'Reducir el tiempo', increase: 'Aumentar el tiempo' },
             paywall: { feature1: 'Estilos táctiles Premium', feature2: 'Biblioteca de sonidos Premium', feature3: 'Temas visuales Premium', feature4: 'Sin anuncios', lifetime: 'Acceso de por vida' }
         },
         pt: {
             nav: { themes: 'Temas', sounds: 'Sons', skins: 'Estilos' },
-            actions: { active: 'Ativo', select: 'Selecionar', stop: 'Parar', preview: name => `Ouvir ${name}`, addFavorite: name => `Adicionar ${name} aos favoritos`, removeFavorite: name => `Remover ${name} dos favoritos`, copied: 'Ligação da app copiada.', sharePrompt: 'Partilhar esta ligação:', shareTitle: 'Digital Fidget: Mental ASMR', shareText: 'Experimente este ritual tátil para recuperar a calma.' },
+            actions: { active: 'Ativo', select: 'Selecionar', stop: 'Parar', preview: name => `Ouvir ${name}`, addFavorite: name => `Adicionar ${name} aos favoritos`, removeFavorite: name => `Remover ${name} dos favoritos`, copied: 'Ligação da app copiada.', sharePrompt: 'Partilhar esta ligação:', shareTitle: 'ASMR Fidget: Pink Noise', shareText: 'Experimente este ritual tátil para recuperar a calma.' },
             timer: { open: 'Abrir temporizador', decrease: 'Diminuir o tempo', increase: 'Aumentar o tempo' },
             paywall: { feature1: 'Estilos táteis Premium', feature2: 'Biblioteca de sons Premium', feature3: 'Temas visuais Premium', feature4: 'Sem anúncios', lifetime: 'Acesso vitalício' }
         }
@@ -9923,7 +10039,9 @@
         { id: 'obsidian', name: 'Obsidian', free: false,
           bg: '#0B0C0D', shadowL: '#17191A', shadowD: '#000000', accent: '#35C67C' },
         { id: 'chocolate', name: 'Chocolate', free: false,
-          bg: '#1E130D', shadowL: '#2E1F15', shadowD: '#0D0805', accent: '#A86F3D' }
+          bg: '#1E130D', shadowL: '#2E1F15', shadowD: '#0D0805', accent: '#A86F3D' },
+        { id: 'wood', name: 'Wood', free: false,
+          bg: '#EFE6D8', shadowL: '#FFFBF4', shadowD: '#CDBFA9', accent: '#A8743F' }
     ];
 
     /* ════════════════════════════════════════════════════════════
@@ -12381,7 +12499,8 @@
 
         createThemeSmoke() {
             const theme = THEMES.find(entry => entry.id === AppState.theme);
-            if (!theme || theme.free || ['moon', 'people', 'white-noise', 'pink-noise', 'green-noise', 'orange-noise', 'brown-noise', 'infrared-noise', 'rain', 'ocean'].includes(AppState.currentSkin)) return;
+            // Wood: no smoke halo on press (owner, 2026-11-23).
+            if (!theme || theme.free || theme.id === 'wood' || ['moon', 'people', 'white-noise', 'pink-noise', 'green-noise', 'orange-noise', 'brown-noise', 'infrared-noise', 'rain', 'ocean'].includes(AppState.currentSkin)) return;
 
             const app = document.getElementById('app');
             const appRect = app.getBoundingClientRect();
@@ -12995,6 +13114,7 @@
         activeUnit: 'minutes',
         wheelItemHeight: 42,
         wheelSyncFrame: 0,
+        lastWheelTick: '',
         isSyncingWheelScroll: false,
         dismissSwipe: null,
 
@@ -13030,7 +13150,7 @@
             this.buildWheelList(this.minutesList, 'minutes');
             this.setupWheel(this.hoursList, 'hours');
             this.setupWheel(this.minutesList, 'minutes');
-            this.clearButton?.addEventListener('click', () => this.clear());
+            this.clearButton?.addEventListener('click', () => this.clear(true, { resetSelection: true }));
             this.setInputTotalMinutes(15);
             this.setActiveUnit('minutes', { silent: true });
             this.updateUI();
@@ -13055,6 +13175,12 @@
             this.panel?.classList.add('is-open');
             this.panel?.style.removeProperty('transform');
             this.panel?.style.removeProperty('transition');
+            // The lists only scroll once the panel is visible: snap them now,
+            // without animation, so the wheels match the selected time.
+            requestAnimationFrame(() => {
+                this.snapWheel(this.hoursList, this.selectedHours, { instant: true });
+                this.snapWheel(this.minutesList, this.selectedMinutes / 5, { instant: true });
+            });
             this.button?.setAttribute('aria-expanded', 'true');
             HapticsEngine.light();
             AppNav.sync('timer');
@@ -13142,12 +13268,32 @@
             element.closest('.sleep-timer-wheel')?.addEventListener('click', () => {
                 this.setActiveUnit(unit, { silent: true });
             });
+            let frame = 0;
+            let settleTimer = 0;
+            const takeOver = () => { element._targetTop = null; };
+            element.addEventListener('touchstart', takeOver, { passive: true });
+            element.addEventListener('wheel', takeOver, { passive: true });
             element.addEventListener('scroll', () => {
-                this.setActiveUnit(unit, { silent: true });
                 if (this.isSyncingWheelScroll) return;
-                if (this.wheelSyncFrame) cancelAnimationFrame(this.wheelSyncFrame);
-                this.wheelSyncFrame = requestAnimationFrame(() => this.syncWheelSelection(unit));
+                if (element._targetTop != null) {
+                    // Our own smooth scroll (tap, +/-, reset): just repaint until it lands.
+                    if (Math.abs(element.scrollTop - element._targetTop) <= 1) element._targetTop = null;
+                    if (!frame) frame = requestAnimationFrame(() => { frame = 0; this.paintWheel(element, unit); });
+                    return;
+                }
+                this.setActiveUnit(unit, { silent: true });
+                // While the finger moves: only repaint (highlight + depth), never
+                // scroll the list from code, so the native momentum stays smooth.
+                if (!frame) {
+                    frame = requestAnimationFrame(() => {
+                        frame = 0;
+                        this.paintWheel(element, unit);
+                    });
+                }
+                clearTimeout(settleTimer);
+                settleTimer = setTimeout(() => this.syncWheelSelection(unit), 140);
             }, { passive: true });
+            this.paintWheel(element, unit);
             element.addEventListener('click', event => {
                 const item = event.target.closest('.sleep-timer-wheel-item');
                 if (!item) return;
@@ -13165,7 +13311,29 @@
             const index = Math.max(0, Math.min(maxIndex, rawIndex));
             const value = unit === 'hours' ? index : index * 5;
             this.setWheelValue(unit, value, { syncScroll: false, silent: true });
-            this.snapWheel(list, index);
+            // CSS scroll-snap normally lands exactly; only nudge if it did not.
+            if (Math.abs(list.scrollTop - index * this.wheelItemHeight) > 2) {
+                this.snapWheel(list, index);
+            }
+        },
+
+        paintWheel(list, unit) {
+            if (!list) return;
+            const center = list.scrollTop / this.wheelItemHeight;
+            const maxIndex = unit === 'hours' ? 8 : 11;
+            const nearest = Math.max(0, Math.min(maxIndex, Math.round(center)));
+            const items = list.querySelectorAll('.sleep-timer-wheel-item');
+            items.forEach((item, index) => {
+                const distance = Math.min(Math.abs(index - center), 2);
+                item.style.opacity = String(1 - distance * 0.32);
+                item.style.transform = `scale(${1.04 - distance * 0.08})`;
+                item.classList.toggle('is-selected', index === nearest);
+            });
+            const key = `${unit}:${nearest}`;
+            if (this.lastWheelTick !== key) {
+                if (this.lastWheelTick && this.panel?.classList.contains('is-open')) HapticsEngine.light();
+                this.lastWheelTick = key;
+            }
         },
 
         setWheelValue(unit, value, options = {}) {
@@ -13192,15 +13360,28 @@
             }
         },
 
-        snapWheel(list, index) {
-            this.isSyncingWheelScroll = true;
-            list.scrollTo({ top: index * this.wheelItemHeight, behavior: 'smooth' });
-            window.setTimeout(() => {
-                this.isSyncingWheelScroll = false;
-            }, 180);
+        snapWheel(list, index, options = {}) {
+            if (!list) return;
+            const unit = list === this.hoursList ? 'hours' : 'minutes';
+            const top = Math.round(index) * this.wheelItemHeight;
+            if (options.instant || !this.panel?.classList.contains('is-open')) {
+                this.isSyncingWheelScroll = true;
+                list.scrollTop = top;
+                this.paintWheel(list, unit);
+                requestAnimationFrame(() => { this.isSyncingWheelScroll = false; });
+                return;
+            }
+            list._targetTop = top;
+            clearTimeout(list._targetTimer);
+            list._targetTimer = setTimeout(() => { list._targetTop = null; this.paintWheel(list, unit); }, 700);
+            list.scrollTo({ top, behavior: 'smooth' });
         },
 
-        clear(syncNative = true) {
+        clear(syncNative = true, options = {}) {
+            if (options.resetSelection) {
+                this.setInputTotalMinutes(15);
+                this.setActiveUnit('minutes', { silent: true });
+            }
             this.clearTick();
             this.endsAt = 0;
             this.activeMinutes = 0;
@@ -13840,6 +14021,121 @@
         }
     };
 
+    // Swipe left/right anywhere on a sound skin to switch tracks
+    // (left = next, right = previous), in addition to the |< >| buttons.
+    const TrackSwipeHandler = {
+        edgeGuardPx: 32,
+        startX: 0,
+        startY: 0,
+        startAt: 0,
+        tracking: false,
+        dragging: false,
+        meta: null,
+        ignoreSelector: '#main-button, #app-nav, #swipe-indicator, .noise-icon-button, .noise-player-control, .noise-player-pager, .sleep-timer-panel, #settings-panel, #account-panel, #bottom-sheet, #paywall, input, select, textarea',
+
+        canSwipe() {
+            return document.body.classList.contains('noise-player-mode')
+                && NavigationBack.isSkinExperienceActive()
+                && NoisePlayerUI.getProfiles().length > 1
+                && !document.querySelector('.sleep-timer-panel.is-open, #settings-panel.is-open, #account-panel.is-open, #bottom-sheet.is-open');
+        },
+
+        init() {
+            const app = document.getElementById('app');
+            this.meta = document.querySelector('#noise-player .noise-player-meta');
+            if (!app) return;
+            const point = e => e.touches?.[0] || e.changedTouches?.[0] || e;
+            const onStart = e => {
+                if (e.type === 'mousedown' && e.button !== 0) return;
+                const p = point(e);
+                const width = window.innerWidth || 0;
+                if (!this.canSwipe()
+                    || (e.target instanceof Element && e.target.closest(this.ignoreSelector))
+                    || p.clientX < this.edgeGuardPx || p.clientX > width - this.edgeGuardPx) {
+                    this.tracking = false;
+                    return;
+                }
+                this.tracking = true;
+                this.dragging = false;
+                this.startX = p.clientX;
+                this.startY = p.clientY;
+                this.startAt = Date.now();
+            };
+            const onMove = e => {
+                if (!this.tracking) return;
+                const p = point(e);
+                const dx = p.clientX - this.startX;
+                const dy = p.clientY - this.startY;
+                if (!this.dragging) {
+                    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+                        this.tracking = false;
+                        return;
+                    }
+                    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+                    this.dragging = true;
+                }
+                if (e.cancelable) e.preventDefault();
+                this.follow(dx);
+            };
+            const onEnd = e => {
+                if (!this.tracking) return;
+                this.tracking = false;
+                if (!this.dragging) return;
+                this.dragging = false;
+                const dx = point(e).clientX - this.startX;
+                const velocity = dx / Math.max(Date.now() - this.startAt, 1);
+                if (Math.abs(dx) > 64 || (Math.abs(dx) > 24 && Math.abs(velocity) > 0.45)) {
+                    this.commit(dx < 0 ? 1 : -1);
+                } else {
+                    this.settle();
+                }
+            };
+            app.addEventListener('touchstart', onStart, { passive: true });
+            app.addEventListener('touchmove', onMove, { passive: false });
+            app.addEventListener('touchend', onEnd, { passive: true });
+            app.addEventListener('touchcancel', () => { this.tracking = false; this.dragging = false; this.settle(); }, { passive: true });
+            // Mouse drag, for the web preview.
+            app.addEventListener('mousedown', onStart);
+            window.addEventListener('mousemove', e => { if (this.tracking) onMove(e); });
+            window.addEventListener('mouseup', onEnd);
+        },
+
+        follow(dx) {
+            if (!this.meta) return;
+            this.meta.style.transition = 'none';
+            this.meta.style.transform = `translateX(${dx * 0.55}px)`;
+            this.meta.style.opacity = String(Math.max(0.35, 1 - Math.abs(dx) / 360));
+        },
+
+        settle() {
+            if (!this.meta) return;
+            this.meta.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease';
+            this.meta.style.transform = '';
+            this.meta.style.opacity = '';
+        },
+
+        commit(delta) {
+            const meta = this.meta;
+            const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            if (!meta || reduce) {
+                NoisePlayerUI.selectRelative(delta);
+                this.settle();
+                return;
+            }
+            const out = delta > 0 ? -90 : 90;
+            meta.style.transition = 'transform .16s ease-in, opacity .16s ease-in';
+            meta.style.transform = `translateX(${out}px)`;
+            meta.style.opacity = '0';
+            setTimeout(() => {
+                NoisePlayerUI.selectRelative(delta);
+                meta.style.transition = 'none';
+                meta.style.transform = `translateX(${-out}px)`;
+                void meta.offsetWidth;
+                this.settle();
+            }, 160);
+        }
+    };
+
     /* ════════════════════════════════════════════════════════════
        14. SETTINGS CONTROLLER
        ════════════════════════════════════════════════════════════ */
@@ -14082,6 +14378,15 @@
                 && AppState.soundEnabled;
 
             this.toggleButton.disabled = !canControl;
+            const artwork = canControl ? HomeSkinScene.getArtworkForSkin?.(this.lastSkinId) : '';
+            this.root.classList.toggle('has-art', !!artwork);
+            if (artwork) {
+                // Absolute URL: a relative one in a custom property would be
+                // resolved against home-pause.css, not the page.
+                this.root.style.setProperty('--now-playing-art', `url("${new URL(artwork, document.baseURI).href}")`);
+            } else {
+                this.root.style.removeProperty('--now-playing-art');
+            }
             if (!canControl) {
                 this.root.classList.remove('is-playing');
                 this.stateLabel.textContent = I18n.t('home.nothingPlaying');
@@ -14102,6 +14407,39 @@
             this.toggleIcon.innerHTML = isPlaying
                 ? '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>'
                 : '<path d="M8 5.14v13.72L19.2 12 8 5.14Z"/>';
+        }
+    };
+
+    // "Click →" hint beside the Home button: drawn each time Home appears,
+    // gone after the first press until the app is launched again.
+    const ClickHint = {
+        el: null,
+        dismissed: false,
+
+        init() {
+            this.el = document.querySelector('.home-click-hint');
+            const feature = document.querySelector('.home-feature');
+            feature?.addEventListener('pointerdown', () => this.dismiss());
+            feature?.addEventListener('click', () => this.dismiss());
+            this.replay();
+        },
+
+        replay() {
+            if (!this.el) return;
+            if (this.dismissed) {
+                this.el.classList.add('is-hidden');
+                this.el.classList.remove('is-drawing');
+                return;
+            }
+            this.el.classList.remove('is-hidden', 'is-drawing');
+            void this.el.getBoundingClientRect();
+            this.el.classList.add('is-drawing');
+        },
+
+        dismiss() {
+            if (this.dismissed || !this.el) return;
+            this.dismissed = true;
+            this.el.classList.add('is-hidden');
         }
     };
 
@@ -14228,6 +14566,20 @@
             });
         },
 
+        getPosterArtwork(poster) {
+            const referenceArtwork = {
+                'pink-noise': 'assets/home-posters/pause-pink.png',
+                'orange-noise': 'assets/home-posters/pause-orange.png',
+                infrared: 'assets/home-posters/pause-infrared.png'
+            };
+            return poster ? (referenceArtwork[poster.id] || poster.image || '') : '';
+        },
+
+        getArtworkForSkin(skinId) {
+            const poster = this.posterDefinitions.find(entry => entry.skinId === skinId);
+            return this.getPosterArtwork(poster);
+        },
+
         getPosterById(posterId) {
             return this.posterDefinitions.find(poster => poster.id === posterId) || null;
         },
@@ -14252,12 +14604,7 @@
             const isLocked = !AccessManager.canUseSkin(poster.skinId);
             const localizedTitle = I18n.poster(poster, 'title');
             const localizedCopy = I18n.poster(poster, 'copy');
-            const referenceArtwork = {
-                'pink-noise': 'assets/home-posters/pause-pink.png',
-                'orange-noise': 'assets/home-posters/pause-orange.png',
-                infrared: 'assets/home-posters/pause-infrared.png'
-            };
-            const cardImage = referenceArtwork[poster.id] || poster.image;
+            const cardImage = this.getPosterArtwork(poster);
             const button = document.createElement('button');
             button.type = 'button';
             button.className = `home-poster-card ${poster.classes}`
@@ -14296,8 +14643,29 @@
             button.addEventListener('pointerdown', warmPosterBackdrop, { passive: true });
             button.addEventListener('touchstart', warmPosterBackdrop, { passive: true });
             button.addEventListener('mouseenter', warmPosterBackdrop);
-            button.addEventListener('click', () => this.openPoster(poster.id));
+            button.addEventListener('click', (event) => {
+                // The round button: pause stops the sound and stays on Home;
+                // play (like the rest of the card) opens the skin.
+                if (!isLocked && event.target.closest?.('.home-card-play')) {
+                    this.togglePosterPlayback(poster);
+                    return;
+                }
+                this.openPoster(poster.id);
+            });
             return button;
+        },
+
+        togglePosterPlayback(poster) {
+            const skin = SkinRegistry.getSkin(poster?.skinId);
+            if (!skin || !AccessManager.canUseSkin(skin.id)) return;
+            // Pause stops the sound right here on Home.
+            if (this.isPosterPlaying(poster)) {
+                AudioEngine.stopLoop();
+                HapticsEngine.light();
+                return;
+            }
+            // Play just opens the skin; the sound is started there.
+            this.openPoster(poster.id);
         },
 
         build() {
@@ -14467,6 +14835,7 @@
             this.updateSelectionUI();
             this.syncPosterPagination();
             AppNav.sync('home');
+            if (wasInSkin) ClickHint.replay();
         },
 
         enterSkinExperience() {
@@ -14965,6 +15334,7 @@
         BottomSheet.init();
         SwipeHandler.init();
         BackSwipeHandler.init();
+        TrackSwipeHandler.init();
         ButtonHandler.init();
         NoisePlayerUI.init();
         Paywall.init();
@@ -15013,6 +15383,7 @@
         // Build dynamic UI after entitlement state is known.
         HomeNowPlaying.init();
         HomeSkinScene.init();
+        ClickHint.init();
         ThemeManager.buildCarousel();
         SoundManager.buildList();
         SkinManager.buildList();

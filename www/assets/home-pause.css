@@ -252,6 +252,36 @@ body.home-view-active .home-now-playing-toggle {
     width: 32px; height: 32px; min-width: 32px; flex-basis: 32px;
     color: var(--pause-ink); border: 1px solid var(--pause-line); background: transparent; box-shadow: none;
 }
+/* While a sound is chosen, the pill shows that skin's card picture (cropped),
+   under a dark wash so the white text and the pause button stay readable. */
+body.home-view-active .home-now-playing.has-art {
+    border-color: rgba(255, 255, 255, .28);
+    background:
+        linear-gradient(90deg, rgba(20, 13, 8, .72) 0%, rgba(20, 13, 8, .42) 58%, rgba(20, 13, 8, .22) 100%),
+        var(--now-playing-art) center 45% / cover no-repeat,
+        #4a3626;
+    box-shadow: 0 6px 16px rgba(56, 35, 21, .16);
+}
+body.home-view-active .home-now-playing.has-art .home-now-playing-title {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+body.home-view-active .home-now-playing.has-art .home-now-playing-state {
+    color: rgba(255, 255, 255, .82);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+body.home-view-active .home-now-playing.has-art .home-now-playing-state::before { background: rgba(255, 255, 255, .6); }
+body.home-view-active .home-now-playing.has-art.is-playing .home-now-playing-state::before {
+    background: #9fd08a;
+    box-shadow: 0 0 0 2px rgba(159, 208, 138, .22);
+}
+body.home-view-active .home-now-playing.has-art .home-now-playing-toggle {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
 body.home-view-active .home-session-viewport {
     width: 100%; height: auto; margin: 0; padding: 0 24px calc(82px + env(safe-area-inset-bottom, 0px));
     flex: 1 1 0;
@@ -318,7 +348,10 @@ body.home-view-active .home-session-rail [data-poster="moon"] .home-poster-media
     object-position: center 24%;
 }
 body.home-view-active .home-session-rail .home-poster-card-body { position: static; display: grid; gap: 7px; padding: 0; background: none; }
-.home-card-play { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--pause-ink); border-radius: 50%; }
+.home-card-play { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--pause-ink); border-radius: 50%; position: relative; transition: transform .14s ease; }
+/* Bigger touch target: the play button toggles playback in place on Home. */
+.home-card-play::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+body.home-view-active .home-poster-card:not(.is-locked) .home-card-play:active { transform: scale(.9); }
 .home-card-play img { width: 16px; height: 16px; }
 body[data-home-theme="night"] .home-card-play img { filter: invert(90%) sepia(17%) saturate(502%); }
 body.home-view-active .home-session-rail .home-poster-card.is-playing::after { content: none; display: none; }
@@ -484,4 +517,51 @@ body.home-view-active #app-nav .m3-nav-item.is-active .m3-nav-indicator {
         width: calc(100% - 32px);
         transform: none;
     }
+}
+
+/* Handwritten-style "Click →" hint next to the Home button (ClickHint in index.html).
+   The word is wiped in left to right, then the arrow draws itself and nudges
+   toward the button. Hidden after the first press until the next app launch. */
+.home-click-hint { display: none; }
+body.home-view-active .home-click-hint {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    transform: translateY(-24px);
+    pointer-events: none;
+    z-index: 2;
+    color: var(--pause-ink);
+    transition: opacity .35s ease;
+}
+body.home-view-active .home-click-hint.is-hidden { opacity: 0; }
+.home-click-hint-word {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 112px;
+    letter-spacing: -.02em;
+    fill: currentColor;
+}
+.home-click-hint-wipe { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.home-click-hint-arrow { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.home-click-hint-shaft, .home-click-hint-head { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.home-click-hint.is-drawing .home-click-hint-wipe { animation: homeClickWipe .95s cubic-bezier(.45,.05,.35,1) .35s forwards; }
+.home-click-hint.is-drawing .home-click-hint-shaft { animation: homeClickDraw .42s ease-out 1.3s forwards; }
+.home-click-hint.is-drawing .home-click-hint-head { animation: homeClickDraw .22s ease-out 1.68s forwards; }
+.home-click-hint.is-drawing .home-click-hint-arrow { animation: homeClickNudge 1.6s ease-in-out 2.2s infinite; }
+@keyframes homeClickWipe { to { transform: scaleX(1); } }
+@keyframes homeClickDraw { to { stroke-dashoffset: 0; } }
+@keyframes homeClickNudge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(7px, -6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-click-hint-wipe { transform: none; }
+    .home-click-hint-shaft, .home-click-hint-head { stroke-dashoffset: 0; }
+    .home-click-hint.is-drawing * { animation: none !important; }
+}
+@media (orientation: landscape) {
+    body.home-view-active .home-click-hint { transform: none; }
 }

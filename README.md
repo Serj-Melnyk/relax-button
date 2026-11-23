@@ -1,6 +1,6 @@
-# Digital Fidget: Mental ASMR
+# ASMR Fidget: Pink Noise
 
-Digital Fidget: Mental ASMR is a Capacitor-based tactile wellness app for iOS and Android.
+ASMR Fidget: Pink Noise is a Capacitor-based tactile wellness app for iOS and Android.
 
 ## What is included
 - Neomorphic main interaction button

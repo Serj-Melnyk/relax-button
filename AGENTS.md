@@ -1,6 +1,6 @@
 # Notes for coding agents (Codex, Claude)
 
-Digital Fidget: Mental ASMR — Capacitor app (Android first, iOS also built), package
+ASMR Fidget: Pink Noise (until 2026-11-23 "Digital Fidget: Mental ASMR") — Capacitor app (Android first, iOS also built), package
 `com.antistress.relaxbutton`. The owner talks in Ukrainian; keep user-facing notes in Ukrainian.
 
 ## Where things are
@@ -42,8 +42,19 @@ Digital Fidget: Mental ASMR — Capacitor app (Android first, iOS also built), p
   start the review card from a button. The real card only appears in builds installed from Play (internal testing or production).
 - Store listing text: the current one is `release/google-play/listing-2026-10-29.json` (7 languages, ASO from the 2026-10-29
   Sonar audit: titles must keep "ASMR" (owner) and "Pink Noise" (owner's taste; Sonar 2026-11-02: pink 36/25 beatable vs brown 37/37 not beatable), short descriptions name both noises, short descriptions avoid "no ads"/price words, which Play flags). `metadata.md` is old.
-- App icon: the classic grey disc with a purple button (adaptive background `#F7F7F6`). A navy squircle icon shipped in 1.0.26 and was reverted in 1.0.27 because the owner disliked it in the store; its sources and `scripts/make-app-icons.py` remain. Always show the owner icon previews before uploading/publishing. Building Android needs the Android Studio JDK (`JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`); system Java 26 breaks Gradle. The Play listing icon is a separate upload (`release/google-play/icon-512.png`).
+- App name: launcher label "ASMR Fidget" (`strings.xml`, `Info.plist`, `capacitor.config.json`); in-app/site "ASMR Fidget: Pink Noise" (UK "ASMR Fidget: рожевий шум"). Play titles in `listing-2026-10-29.json` were updated to match (not yet uploaded to Play as of 2026-11-23).
+- App icon (2026-11-23, owner picked variant C): the wooden Home button in its stone ring on a sand gradient `#DEC8AA → #C4A884`, built by `scripts/make-wood-icons.py` (mipmaps, Play 512, iOS 1024, site favicon); adaptive background is the gradient `drawable/ic_launcher_background.xml`. Older icons: grey disc with purple button (`b7add98`), navy squircle (1.0.26, reverted) with `scripts/make-app-icons.py`. Always show the owner icon previews before uploading/publishing. Building Android needs the Android Studio JDK (`JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`); system Java 26 breaks Gradle. The Play listing icon is a separate upload (`release/google-play/icon-512.png`).
 - Keep standard R8 minification and resource shrinking. Do not enable `android.r8.optimizedResourceShrinking`: it removed Cordova's `res/xml/config.xml` and caused Android to open to a blank WebView (fixed in 1.0.24).
+
+- Home behaviours added 2026-11-23: the round ▶/⏸ on a Home card — ⏸ stops the sound and stays on Home, ▶ (like the rest of
+  the card) opens the skin without starting sound (`HomeSkinScene.togglePosterPlayback`). The "Now playing" pill shows the playing
+  skin's card art (`--now-playing-art`, absolute URL because the var is used in `home-pause.css`). Sound skins switch tracks with a
+  horizontal swipe (`TrackSwipeHandler`, ignores 32px edges for the system back gesture). "Click →" hint beside the Home button
+  (`ClickHint`, SVG in `.home-click-hint`): drawn each time Home appears, hidden after the first press until next launch.
+- Sleep timer wheels: while scrolling only `paintWheel` repaints (no programmatic scrolling, so momentum stays smooth); the value
+  commits 140 ms after scrolling stops. "Clear timer" also resets the selection to 15 min when no timer runs.
+- Web preview with every Premium feature: open `http://localhost:<port>/?web-preview=1` (stored in localStorage; `=0` turns it off).
+  Only on localhost and never in native builds.
 
 ## Conventions that are easy to miss
 
@@ -72,8 +83,11 @@ Digital Fidget: Mental ASMR — Capacitor app (Android first, iOS also built), p
   `.home-feature-disc` is a clipped copy of the same photo that sinks on press (`assets/home-pause.css`). Opening the
   Click skin from it uses `HomeSkinScene.openPoster('click', { dissolve: true })` (promo-style dissolve). If the Home
   photo is replaced, re-measure the disc centre/radius in that CSS.
-- **Themes.** 8 themes for the Click skin (`THEMES`); Classic and Night are free. Chocolate draws its button from
+- **Themes.** 9 themes for the Click skin (`THEMES`); Classic and Night are free. Chocolate draws its button from
   `assets/themes/chocolate-button.webp` (a crop of the night Home photo) and sinks only the disc on press, like Home.
+  Wood (Premium, 2026-11-23) does the same with `assets/themes/wood-button.webp` (same crop box from the day photo) on a
+  generated light wood-grain background `assets/themes/wood-bg.webp`; its pressed gap/shadow use the light day-Home values
+  (dark brown reads as dirt) and it has no smoke halo on press (`createThemeSmoke` skips `wood`).
   `scripts/release-check.js` checks the theme count, so update it when adding a theme.
 - Debug builds install as `com.antistress.relaxbutton.debug` beside the Play build
   (`./gradlew assembleDebug`), so device QA keeps the tester's data.

@@ -10,7 +10,7 @@
     "assets:release": "node scripts/capture-release-assets.js"
   },
   "keywords": [],
-  "author": "Digital Fidget: Mental ASMR",
+  "author": "ASMR Fidget: Pink Noise",
   "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
