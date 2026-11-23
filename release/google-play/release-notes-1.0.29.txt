@@ -1,0 +1,21 @@
+<en-US>
+New look: ASMR Fidget with a wooden button icon. New Wood theme, pause sounds right from the Home cards, swipe to switch tracks and a smoother sleep timer.
+</en-US>
+<de-DE>
+Neuer Look: ASMR Fidget mit Holzknopf-Symbol. Neues Wood-Theme, Pause direkt auf den Startkarten, Wischen zum Titelwechsel und ein flüssigerer Sleep-Timer.
+</de-DE>
+<es-ES>
+Nuevo aspecto: ASMR Fidget con icono de botón de madera. Nuevo tema Wood, pausa desde las tarjetas de inicio, desliza para cambiar de pista y temporizador más fluido.
+</es-ES>
+<fr-FR>
+Nouveau look : ASMR Fidget avec une icône de bouton en bois. Nouveau thème Wood, pause depuis les cartes d’accueil, balayage pour changer de piste et minuterie plus fluide.
+</fr-FR>
+<ja-JP>
+新デザイン：木のボタンのアイコンになったASMR Fidget。新テーマWood、ホームのカードから一時停止、スワイプで曲を切り替え、スリープタイマーがより滑らかに。
+</ja-JP>
+<pt-BR>
+Novo visual: ASMR Fidget com ícone de botão de madeira. Novo tema Wood, pausa direto nos cards da tela inicial, deslize para trocar de faixa e timer mais suave.
+</pt-BR>
+<uk>
+Новий вигляд: ASMR Fidget з іконкою дерев'яної кнопки. Нова тема Wood, пауза просто з карток на головному, свайп для зміни треку й плавніший таймер сну.
+</uk>
