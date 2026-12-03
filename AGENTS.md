@@ -18,7 +18,11 @@ ASMR Fidget: Pink Noise (until 2026-11-23 "Digital Fidget: Mental ASMR") — Cap
   per-version history, Ukrainian).
 - Session logs: `docs/WORKLOG-*.md` — read the latest one first.
 - Promotion (since 2026-12-01): Play category is Music & Audio; first phone screenshot = `release/google-play/experiment-2026-12/variant-B-01.png`; Reddit is unreachable for Claude, so another agent finds threads and Claude drafts replies. See `docs/WORKLOG-2026-12-03.md`.
-- `main` = latest released code (1.0.20 / vc22 as of 2026-10-13).
+- `main` = the current state, the same as Google Play 1.0.29 (vc33) and the live site (cleanup 2026-12-03). Start all new work from `main`,
+  in this folder (`~/Desktop/Button`); all old branches and worktrees were deleted. Safety tags: `v1.0.29` (release),
+  `stable-2026-12-03` (known-good), `archive/*` (unmerged old experiments). Old uncommitted files: `tmp/archive-2026-12-03/`.
+- Rules: tag every Play release (`vX.Y.Z`); a push to `main` auto-deploys `site/` to relaxbutton.melnyklabs.com (Vercel),
+  so never push an older `site/` to main. Build Android with `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.
 - Monitoring policy: no analytics/crash SDKs (Data Safety says nothing is collected). Use Play Console only:
   Android vitals, reviews, Statistics, pre-launch report, email notifications. See `docs/WORKLOG-2026-10-16.md`.
 - Premium paywall entry points: Account panel row `#account-premium` (always visible), bottom-sheet `#sheet-premium`,
