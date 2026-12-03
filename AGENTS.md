@@ -17,6 +17,7 @@ ASMR Fidget: Pink Noise (until 2026-11-23 "Digital Fidget: Mental ASMR") — Cap
 - Release notes, Play Console logs, store listing texts: `release/` (`CHANGELOG.md` is the
   per-version history, Ukrainian).
 - Session logs: `docs/WORKLOG-*.md` — read the latest one first.
+- Promotion (since 2026-12-01): Play category is Music & Audio; first phone screenshot = `release/google-play/experiment-2026-12/variant-B-01.png`; Reddit is unreachable for Claude, so another agent finds threads and Claude drafts replies. See `docs/WORKLOG-2026-12-03.md`.
 - `main` = latest released code (1.0.20 / vc22 as of 2026-10-13).
 - Monitoring policy: no analytics/crash SDKs (Data Safety says nothing is collected). Use Play Console only:
   Android vitals, reviews, Statistics, pre-launch report, email notifications. See `docs/WORKLOG-2026-10-16.md`.
