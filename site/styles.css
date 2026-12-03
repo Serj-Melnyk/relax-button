@@ -214,8 +214,8 @@ a.store-button:hover {
 
 .relax-button::after {
   content: "";
-  width: 34%;
-  height: 34%;
+  width: 52%;
+  height: 52%;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.25);
