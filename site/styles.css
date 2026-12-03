@@ -125,6 +125,9 @@ h1 {
 }
 
 .store-button {
+  box-sizing: border-box;
+  width: 246px;
+  height: 70px;
   min-width: 186px;
   padding: 15px 20px;
   border: 1px solid rgba(255,255,255,0.5);
@@ -140,10 +143,17 @@ h1 {
   align-items: center;
 }
 
+.play-badge {
+  border-radius: 18px;
+  box-shadow: 8px 8px 18px var(--shadow), -8px -8px 18px var(--light);
+}
+
 .play-badge img {
   display: block;
+  width: 246px;
   height: 70px;
-  width: auto;
+  object-fit: cover;
+  border-radius: 18px;
 }
 
 .store-button small {
