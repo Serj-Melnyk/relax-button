@@ -199,9 +199,12 @@ function applySiteI18n() {
     document.querySelector('.eyebrow').textContent = text.landing.eyebrow;
     document.querySelector('.hero h1').innerHTML = text.landing.h1;
     document.querySelector('.lead').textContent = text.landing.lead;
-    document.querySelectorAll('.store-button small').forEach(item => {
-      item.textContent = item.closest('.store-button-play') ? (text.landing.storePlay || SITE_TEXT.en.landing.storePlay) : text.landing.store;
-    });
+    document.querySelectorAll('.store-button small').forEach(item => item.textContent = text.landing.store);
+    const badge = document.querySelector('.play-badge img');
+    if (badge) {
+      badge.src = 'assets/play-badge-' + (['en', 'uk', 'fr', 'de', 'es', 'pt', 'ja'].includes(lang) ? lang : 'en') + '.png';
+      badge.alt = (text.landing.storePlay || SITE_TEXT.en.landing.storePlay) + ' Google Play';
+    }
     document.querySelectorAll('.feature').forEach((item, index) => {
       const feature = text.landing.features[index] || SITE_TEXT.en.landing.features[index];
       item.querySelector('strong').textContent = feature[0];

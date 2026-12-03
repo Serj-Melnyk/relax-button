@@ -135,12 +135,15 @@ h1 {
   font-weight: 700;
 }
 
-a.store-button {
-  color: inherit;
+.play-badge {
+  display: inline-flex;
+  align-items: center;
 }
 
-a.store-button:hover {
-  transform: translateY(-1px);
+.play-badge img {
+  display: block;
+  height: 70px;
+  width: auto;
 }
 
 .store-button small {
