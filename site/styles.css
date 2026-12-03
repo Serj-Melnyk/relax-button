@@ -135,6 +135,14 @@ h1 {
   font-weight: 700;
 }
 
+a.store-button {
+  color: inherit;
+}
+
+a.store-button:hover {
+  transform: translateY(-1px);
+}
+
 .store-button small {
   display: block;
   margin-bottom: 2px;
@@ -200,6 +208,17 @@ h1 {
   border-radius: 50%;
   background: #e0e0e0;
   box-shadow: 22px 22px 44px #bebebe, -22px -22px 44px #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.relax-button::after {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.25);
 }
 
 .features {
