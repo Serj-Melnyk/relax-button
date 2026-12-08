@@ -34,9 +34,14 @@ def make(lang):
     scene = Image.open(SRC).convert('RGB').crop((300, 270, 1008, 820))
     sw = int(scene.width * H / scene.height); scene = scene.resize((sw, H), Image.LANCZOS)
     mask = Image.new('L', (sw, H), 255); md = mask.load(); fade = 150
+    # The stone ring (centre/radius in scaled scene px) stays fully opaque; the fade goes around it.
+    cx, cy, r, soft = 216, 255, 192, 10
     for x in range(fade):
         a = int(255 * (x / fade) ** 1.6)
-        for y in range(H): md[x, y] = a
+        for y in range(H):
+            dist = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            ring = 255 if dist <= r else (0 if dist >= r + soft else int(255 * (r + soft - dist) / soft))
+            md[x, y] = max(a, ring)
     bg.paste(scene, (W - sw, 0), mask)
     d = ImageDraw.Draw(bg)
     brand, head, sub, (hs, hidx, ss, sidx) = TEXT[lang]
