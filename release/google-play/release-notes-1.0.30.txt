@@ -1,0 +1,21 @@
+<en-US>
+Fixed: the app now opens without internet. Premium and your chosen theme stay available offline.
+</en-US>
+<de-DE>
+Behoben: Die App startet jetzt auch ohne Internet. Premium und dein gewähltes Theme bleiben offline verfügbar.
+</de-DE>
+<es-ES>
+Corregido: la app ya se abre sin internet. Premium y el tema que elegiste siguen disponibles sin conexión.
+</es-ES>
+<fr-FR>
+Corrigé : l’application s’ouvre maintenant sans internet. Premium et votre thème restent disponibles hors ligne.
+</fr-FR>
+<ja-JP>
+修正：インターネットに接続していなくてもアプリが開くようになりました。Premiumと選択したテーマはオフラインでも利用できます。
+</ja-JP>
+<pt-BR>
+Corrigido: o app agora abre sem internet. O Premium e o tema escolhido continuam disponíveis offline.
+</pt-BR>
+<uk>
+Виправлено: застосунок тепер відкривається без інтернету. Premium і вибрана тема доступні офлайн.
+</uk>

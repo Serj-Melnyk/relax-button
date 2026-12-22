@@ -6,16 +6,48 @@
   const requireServerValidation = config.requireServerValidation === true;
   const listeners = new Set();
 
+  // Last answer confirmed by the store. Without internet Google Play never gets as far as
+  // reporting purchases, so a buyer would otherwise lose Premium offline.
+  const premiumCacheKey = "rb_premium_confirmed";
+
+  function readCachedPremium() {
+    try {
+      return localStorage.getItem(premiumCacheKey) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function cachePremium(premium) {
+    try {
+      if (premium) localStorage.setItem(premiumCacheKey, "1");
+      else localStorage.removeItem(premiumCacheKey);
+    } catch (error) {
+      // Storage is optional: the store is asked again on the next launch.
+    }
+  }
+
   const state = {
     available: false,
     ready: false,
-    premium: false,
+    premium: readCachedPremium(),
     price: "",
     productId,
     error: null
   };
 
   let initPromise = null;
+  let receiptsLoaded = false;
+  let storeLoaded = false;
+
+  // "Owned" is always trusted. "Not owned" is trusted only after the store has answered in
+  // full; before that (offline, still loading) the last confirmed answer stays.
+  function resolvePremium(store) {
+    const owned = store.owned(productId) === true;
+    if (!owned && !(receiptsLoaded && storeLoaded)) return state.premium;
+    cachePremium(owned);
+    return owned;
+  }
 
   function snapshot() {
     return { ...state };
@@ -106,7 +138,7 @@
       const platform = CdvPurchase && currentPlatform(CdvPurchase);
 
       if (!store || !platform) {
-        publish({ available: false, ready: true, premium: false });
+        publish({ available: false, ready: true });
         return snapshot();
       }
 
@@ -143,14 +175,15 @@
           publish({
             available: true,
             price: productPrice(product),
-            premium: store.owned(productId),
+            premium: resolvePremium(store),
             error: null
           });
         })
         .receiptUpdated(() => {
-          publish({ premium: store.owned(productId), error: null });
+          publish({ premium: resolvePremium(store), error: null });
         })
         .receiptsReady(() => {
+          receiptsLoaded = true;
           receiptsReady();
         })
         .approved((transaction) => {
@@ -161,7 +194,7 @@
           publish({
             available: true,
             ready: true,
-            premium: store.owned(productId),
+            premium: resolvePremium(store),
             error: null
           });
         })
@@ -169,13 +202,14 @@
           const message = result && result.payload && result.payload.message
             ? result.payload.message
             : "Purchase verification failed.";
+          cachePremium(false);
           publish({ ready: true, premium: false, error: message });
         })
         .receiptsVerified(() => {
           publish({
             available: true,
             ready: true,
-            premium: store.owned(productId),
+            premium: resolvePremium(store),
             error: null
           });
         });
@@ -198,10 +232,11 @@
       const firstError = Array.isArray(errors) ? errors.find(Boolean) : errors;
       if (!firstError) await receiptsReadyPromise;
       window.clearTimeout(receiptTimeout);
+      storeLoaded = !firstError;
       publish({
         available: !firstError,
         ready: true,
-        premium: store.owned(productId),
+        premium: resolvePremium(store),
         error: firstError && firstError.message ? firstError.message : null
       });
       return snapshot();
@@ -210,8 +245,36 @@
     return initPromise;
   }
 
+  // The plugin retries forever without internet, so initialize() may not resolve until the
+  // phone is online again. Nothing that the user is looking at may wait for it directly.
+  // Resolves on the first of: store ready, store error, timeout. Later answers still arrive
+  // through "billing:updated".
+  function settle(timeoutMs) {
+    return new Promise((resolve) => {
+      let timer = null;
+      const finish = () => {
+        window.clearTimeout(timer);
+        listeners.delete(onUpdate);
+        resolve(snapshot());
+      };
+      const onUpdate = (nextState) => {
+        if (nextState.error) finish();
+      };
+      timer = window.setTimeout(finish, timeoutMs);
+      listeners.add(onUpdate);
+      initialize().then(finish, finish);
+    });
+  }
+
+  // App launch: a known buyer opens at once, everyone else waits briefly for the store.
+  async function initializeForLaunch() {
+    if (!state.premium) return settle(2500);
+    initialize().catch(() => {});
+    return snapshot();
+  }
+
   async function purchase() {
-    await initialize();
+    await settle(8000);
     const CdvPurchase = window.CdvPurchase;
     const store = CdvPurchase && CdvPurchase.store;
 
@@ -230,7 +293,7 @@
   }
 
   async function restore() {
-    await initialize();
+    await settle(8000);
     const CdvPurchase = window.CdvPurchase;
     const store = CdvPurchase && CdvPurchase.store;
 
@@ -242,12 +305,13 @@
     const error = await store.restorePurchases();
     if (error) throw new Error(error.message || "Restore failed.");
     await store.update();
-    publish({ premium: store.owned(productId), ready: true });
+    publish({ premium: resolvePremium(store), ready: true });
     return state.premium;
   }
 
   window.BillingBridge = {
     initialize,
+    initializeForLaunch,
     purchase,
     restore,
     getState: snapshot,

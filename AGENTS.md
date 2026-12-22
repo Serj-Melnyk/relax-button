@@ -29,6 +29,9 @@ ASMR Fidget: Pink Noise (until 2026-11-23 "Digital Fidget: Mental ASMR") — Cap
   top crown `#click-premium-button` (Classic Button skin only), taps on locked items (not during the 3-day trial).
   Buyers get the same `#paywall` card in `.is-owned` mode ("Premium is active", Done). The owner's phone has a
   license-test purchase, so it always shows the buyer state until that order is refunded in Play Console.
+- **Launch must never wait for the store.** Offline, `store.initialize()` never resolves (the plugin retries forever), so app start uses
+  `BillingBridge.initializeForLaunch()`, never `initialize()`. Last confirmed Premium is cached in `rb_premium_confirmed`.
+  After touching billing or `initApp`, run `node scripts/offline-launch-test.js` (tests `www/`). See `docs/WORKLOG-2026-12-22.md`.
 - Skin `ocean` (Ocean / Океан) sits before `people` on Home; Premium after the trial like every non-Click skin (access is
   only `ACCESS_DEFAULTS.freeSkinIds/freeSoundProfileIds`; the `free` flag in SKINS/SOUND_PROFILES does not gate anything).
   Ocean = `ocean-surf`, `ocean-gentle`, `ocean-soothing-waves` + the two pink-skin sea sounds `brown-ideal-ocean-waves`,
