@@ -18,6 +18,7 @@ ASMR Fidget: Pink Noise (until 2026-11-23 "Digital Fidget: Mental ASMR") — Cap
   per-version history, Ukrainian).
 - Session logs: `docs/WORKLOG-*.md` — read the latest one first.
 - Promotion (since 2026-12-01): Play category is Music & Audio; first phone screenshot = `release/google-play/experiment-2026-12/variant-B-01.png`; Reddit is unreachable for Claude, so another agent finds threads and Claude drafts replies. See `docs/WORKLOG-2026-12-03.md`.
+- Premium promo codes (2026-12-22): 50 one-time codes for `premium_lifetime`, valid to 2027-01-31; 500 per quarter. Never commit the codes. See `docs/PROMO-GIVEAWAY-2026-12-22.md`.
 - `main` = the current state, the same as Google Play 1.0.29 (vc33) and the live site (cleanup 2026-12-03). Start all new work from `main`,
   in this folder (`~/Desktop/Button`); all old branches and worktrees were deleted. Safety tags: `v1.0.29` (release),
   `stable-2026-12-03` (known-good), `archive/*` (unmerged old experiments). Old uncommitted files: `tmp/archive-2026-12-03/`.
